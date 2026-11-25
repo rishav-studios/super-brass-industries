@@ -54,6 +54,7 @@ export default function CategoryBreadcrumbs({ currentSlug, currentTitle }: Categ
                                 <CustomLink
                                     key={cat.slug}
                                     href={`/categories/${cat.slug}`}
+                                    variant="custom"
                                     className={cn(
                                         "shrink-0 inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200",
                                         isActive

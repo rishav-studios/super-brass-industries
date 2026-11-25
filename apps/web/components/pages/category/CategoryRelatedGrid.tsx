@@ -1,8 +1,8 @@
 "use client";
 
 import Container from "@/components/layout/Container";
-import { Link } from "@/i18n/navigation";
 import { CATEGORIES, Category } from "@/constants/categories";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Layers } from "lucide-react";
 import Image from "next/image";
 
@@ -46,7 +46,7 @@ export default function CategoryRelatedGrid({ currentSlug }: CategoryRelatedGrid
                             className="group flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-[#1a2845]/40 hover:shadow-xl transition-all duration-300 overflow-hidden"
                         >
                             {/* Card Image: Top of Card */}
-                            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                            <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
                                 <Image
                                     src={cat.image}
                                     alt={cat.title}

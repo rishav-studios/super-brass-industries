@@ -1,27 +1,33 @@
 "use client";
 
 import Container from "@/components/layout/Container";
-import { CustomLink } from "@/components/shared/clickables/CustomLink";
 import { EyeBrowSimple } from "@/components/shared/SectionHeader";
 import { DetailedCategory } from "@/constants/category-details";
+import { cn } from "@super/ui/lib/utils";
 import {
-    ArrowRight,
     Check,
-    PhoneCall,
+    Layers,
+    ListChecks,
     ShieldCheck,
-    Sparkles,
+    SlidersHorizontal
 } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
+import { useState } from "react";
 
 interface CategoryHeroShowcaseProps {
     category: DetailedCategory;
+    categoryName?: string;
 }
 
-export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseProps) {
-    const specs = category.specifications;
+type DetailTab = "specs" | "configurations" | "highlights";
 
-    // Crisp, structured tabular key-value specifications
+export default function CategoryHeroShowcase({ category, categoryName }: CategoryHeroShowcaseProps) {
+    const [activeTab, setActiveTab] = useState<DetailTab>("specs");
+    const specs = category.specifications;
+    const displayName = categoryName ?? category.shortTitle;
+
+    // Crisp, structured key-value specifications (preserving exact existing content)
     const tableSpecs = [
         {
             label: "Material Specification",
@@ -49,12 +55,18 @@ export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseP
         },
     ];
 
+    const tabs: { id: DetailTab; label: string; icon: typeof SlidersHorizontal; count?: number }[] = [
+        { id: "specs", label: "Technical Specs", icon: SlidersHorizontal, count: tableSpecs.length },
+        { id: "configurations", label: "Configurations", icon: Layers, count: category.variants.length },
+        { id: "highlights", label: "Key Highlights", icon: ListChecks, count: 3 },
+    ];
+
     return (
         <section className="relative bg-white pt-8 pb-14 lg:pt-12 lg:pb-18">
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                    
-                    {/* LEFT COLUMN: Visual Product Showcase & Actions */}
+
+                    {/* LEFT COLUMN: Visual Product Showcase & Direct Actions */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -66,20 +78,21 @@ export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseP
                             <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-50 border border-slate-200/70 flex items-center justify-center">
                                 <Image
                                     src={category.image}
-                                    alt={category.title}
+                                    alt={displayName}
                                     fill
                                     priority
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
-                                    className="object-cover transition-transform duration-500 hover:scale-105"
+                                    className="object-cover transition-transform duration-500 hover:scale-105 pointer-events-none"
                                 />
 
+
                                 {/* Tolerance Badge */}
-                                <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                                {/* <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
                                     <span className="inline-flex items-center gap-1 bg-[#1a2845] text-white text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md shadow-sm">
                                         <Sparkles className="w-3 h-3 text-slate-300" />
                                         {category.capabilities.tolerance}
                                     </span>
-                                </div>
+                                </div> */}
 
                                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-semibold z-10">
                                     <span className="inline-flex items-center gap-1 bg-[#1a2845]/90 backdrop-blur-xs px-2.5 py-1 rounded">
@@ -100,9 +113,9 @@ export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseP
                         </div>
 
                         {/* Direct CTA Buttons */}
-                        <div className="flex flex-col sm:flex-row gap-2.5">
+                        {/* <div className="flex flex-col sm:flex-row gap-2.5">
                             <CustomLink
-                                href={`/quote?category=${encodeURIComponent(category.shortTitle)}`}
+                                href={`/quote?category=${encodeURIComponent(displayName)}`}
                                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1a2845] hover:bg-[#121c31] text-white font-semibold text-sm shadow-sm transition-all duration-200 active:scale-[0.98]"
                             >
                                 <span>Request A Quote</span>
@@ -116,10 +129,10 @@ export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseP
                                 <PhoneCall className="w-4 h-4 text-[#1a2845]" />
                                 <span>Call Sales</span>
                             </a>
-                        </div>
+                        </div> */}
                     </motion.div>
 
-                    {/* RIGHT COLUMN: Crisp Details & Tabular Specifications */}
+                    {/* RIGHT COLUMN: Executive Intro, Quick Metrics & Interactive Tabbed Details */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -129,85 +142,185 @@ export default function CategoryHeroShowcase({ category }: CategoryHeroShowcaseP
                         <EyeBrowSimple>{category.eyebrow}</EyeBrowSimple>
 
                         <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1a2845] leading-tight mt-2">
-                            {category.title}
+                            {displayName}
                         </h1>
 
                         <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                             {category.heroDescription}
                         </p>
 
-                        {/* Available Configurations Chips */}
-                        <div className="mt-4">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                                Available Configurations:
-                            </span>
-                            <div className="flex flex-wrap gap-1.5">
-                                {category.variants.map((v, i) => (
-                                    <span
-                                        key={i}
-                                        className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200"
-                                    >
-                                        {v}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Tabular Specifications Table */}
-                        <div className="mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs">
-                            <div className="bg-[#1a2845] px-4 py-2.5 text-white flex items-center justify-between">
-                                <span className="font-heading text-xs font-bold uppercase tracking-wider">
-                                    Technical Specifications
+                        {/* Promoted Quick-Glance Ordering Metrics */}
+                        <div className="grid grid-cols-3 gap-3 mt-5">
+                            <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-3">
+                                <span className="block text-[10px] uppercase tracking-wider font-bold text-slate-400">
+                                    MOQ
                                 </span>
-                                <span className="text-[11px] text-slate-300">
-                                    DIN / ISO / BS Standards
+                                <span className="mt-0.5 block text-xs sm:text-sm font-bold text-[#1a2845]">
+                                    {category.capabilities.moq}
                                 </span>
                             </div>
-
-                            <div className="divide-y divide-slate-100 text-xs sm:text-sm">
-                                {tableSpecs.map((spec, idx) => (
-                                    <div
-                                        key={idx}
-                                        className={`grid grid-cols-1 sm:grid-cols-12 py-3 px-4 ${
-                                            idx % 2 === 0 ? "bg-white" : "bg-slate-50/60"
-                                        }`}
-                                    >
-                                        <div className="sm:col-span-4 font-semibold text-[#1a2845]">
-                                            {spec.label}
-                                        </div>
-                                        <div className="sm:col-span-8 text-slate-600 mt-0.5 sm:mt-0 font-normal">
-                                            {spec.value}
-                                        </div>
-                                    </div>
-                                ))}
+                            <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-3">
+                                <span className="block text-[10px] uppercase tracking-wider font-bold text-slate-400">
+                                    Capacity
+                                </span>
+                                <span className="mt-0.5 block text-xs sm:text-sm font-bold text-[#1a2845]">
+                                    {category.capabilities.monthlyCapacity}
+                                </span>
+                            </div>
+                            <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-3">
+                                <span className="block text-[10px] uppercase tracking-wider font-bold text-slate-400">
+                                    Lead Time
+                                </span>
+                                <span className="mt-0.5 block text-xs sm:text-sm font-bold text-[#1a2845]">
+                                    {category.capabilities.leadTime}
+                                </span>
                             </div>
                         </div>
 
-                        {/* 3 Crisp Bullet Points */}
-                        <div className="mt-5 space-y-2">
-                            {category.features.slice(0, 3).map((feat, idx) => (
-                                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                                    <span className="w-4 h-4 rounded-full bg-[#1a2845]/10 text-[#1a2845] flex items-center justify-center shrink-0 mt-0.5">
-                                        <Check className="w-3 h-3 stroke-[2.5]" />
-                                    </span>
-                                    <span>{feat}</span>
-                                </div>
-                            ))}
-                        </div>
+                        {/* Interactive Segmented Tab Bar */}
+                        <div className="mt-6">
+                            <div
+                                role="tablist"
+                                aria-label="Category specifications"
+                                className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200/80"
+                            >
+                                {tabs.map((tab) => {
+                                    const Icon = tab.icon;
+                                    const isActive = activeTab === tab.id;
+                                    return (
+                                        <button
+                                            key={tab.id}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={isActive}
+                                            onClick={() => setActiveTab(tab.id)}
+                                            className={cn(
+                                                "flex-1 min-w-32.5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer",
+                                                isActive
+                                                    ? "bg-[#1a2845] text-white shadow-sm"
+                                                    : "text-slate-600 hover:text-[#1a2845] hover:bg-white/70"
+                                            )}
+                                        >
+                                            <Icon className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{tab.label}</span>
+                                            {tab.count !== undefined && (
+                                                <span
+                                                    className={cn(
+                                                        "text-[10px] px-1.5 py-0.5 rounded-full font-bold",
+                                                        isActive
+                                                            ? "bg-white/20 text-white"
+                                                            : "bg-slate-200/80 text-slate-600"
+                                                    )}
+                                                >
+                                                    {tab.count}
+                                                </span>
+                                            )}
+                                        </button>
+                                    );
+                                })}
+                            </div>
 
-                        {/* Quick Spec Metrics Footer */}
-                        <div className="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-slate-200 text-xs text-slate-500">
-                            <div>
-                                <span className="block text-[10px] uppercase font-bold text-slate-400">MOQ</span>
-                                <span className="font-semibold text-slate-800">{category.capabilities.moq}</span>
-                            </div>
-                            <div>
-                                <span className="block text-[10px] uppercase font-bold text-slate-400">Capacity</span>
-                                <span className="font-semibold text-slate-800">{category.capabilities.monthlyCapacity}</span>
-                            </div>
-                            <div>
-                                <span className="block text-[10px] uppercase font-bold text-slate-400">Lead Time</span>
-                                <span className="font-semibold text-slate-800">{category.capabilities.leadTime}</span>
+                            {/* Tab Panels */}
+                            <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs min-h-67.5">
+                                <AnimatePresence mode="wait">
+                                    {activeTab === "specs" && (
+                                        <motion.div
+                                            key="specs"
+                                            initial={{ opacity: 0, y: 6 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -6 }}
+                                            transition={{ duration: 0.18 }}
+                                        >
+                                            <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
+                                                <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#1a2845]">
+                                                    Technical Specifications
+                                                </span>
+                                                <span className="text-[11px] font-medium text-slate-400">
+                                                    DIN / ISO / BS Standards
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                {tableSpecs.map((spec) => (
+                                                    <div
+                                                        key={spec.label}
+                                                        className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 hover:border-[#1a2845]/30 transition-colors"
+                                                    >
+                                                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1a2845]">
+                                                            {spec.label}
+                                                        </span>
+                                                        <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                                            {spec.value}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+
+                                    {activeTab === "configurations" && (
+                                        <motion.div
+                                            key="configurations"
+                                            initial={{ opacity: 0, y: 6 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -6 }}
+                                            transition={{ duration: 0.18 }}
+                                        >
+                                            <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-slate-100">
+                                                <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#1a2845]">
+                                                    Available Configurations
+                                                </span>
+                                                <span className="text-[11px] font-medium text-slate-400">
+                                                    {category.variants.length} Standard Types
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                {category.variants.map((variant, i) => (
+                                                    <div
+                                                        key={i}
+                                                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-700"
+                                                    >
+                                                        <span className="w-5 h-5 rounded-md bg-[#1a2845]/10 text-[#1a2845] text-[10px] font-bold flex items-center justify-center shrink-0">
+                                                            {String(i + 1).padStart(2, "0")}
+                                                        </span>
+                                                        <span>{variant}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+
+                                    {activeTab === "highlights" && (
+                                        <motion.div
+                                            key="highlights"
+                                            initial={{ opacity: 0, y: 6 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -6 }}
+                                            transition={{ duration: 0.18 }}
+                                        >
+                                            <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-slate-100">
+                                                <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#1a2845]">
+                                                    Quality & Design Highlights
+                                                </span>
+                                                <span className="text-[11px] font-medium text-slate-400">
+                                                    ISO 9001:2015 Controlled
+                                                </span>
+                                            </div>
+                                            <div className="space-y-3">
+                                                {category.features.slice(0, 3).map((feat, idx) => (
+                                                    <div
+                                                        key={idx}
+                                                        className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                                                    >
+                                                        <span className="w-5 h-5 rounded-full bg-[#1a2845] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                                            <Check className="w-3 h-3 stroke-[2.5]" />
+                                                        </span>
+                                                        <span>{feat}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
                             </div>
                         </div>
 

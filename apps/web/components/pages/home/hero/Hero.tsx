@@ -15,13 +15,13 @@ const Hero = () => {
     const t = useTranslations('Hero');
 
     return (
-        <Section className="p-0! w-full overflow-hidden">
+        <Section className="p-0! w-full overflow-hidden selection:bg-white! selection:text-primary!">
             <HeroVideo />
             {/* <PageHeader className="relative z-100" style={{ backgroundColor: "#fff", color: "#000" }} /> */}
             <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center items-center text-center pt-32 pb-10">
                 <div className="max-w-4xl flex flex-col items-center">
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
-                        <EyeBrow>{t('eyebrow')}</EyeBrow>
+                        <EyeBrow light className="backdrop-blur">{t('eyebrow')}</EyeBrow>
                     </motion.div>
 
                     <h1 className="font-heading text-5xl sm:text-6xl lg:text-[5rem] font-bold tracking-tight text-white leading-[0.98]">
@@ -37,7 +37,7 @@ const Hero = () => {
                         </span>
                         <span className="block overflow-hidden">
                             <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.44, ease: EASE }}>
-                                <span className="relative inline-block italic">
+                                <span className="relative inline-block">
                                     {t('titleLine3')}
                                     <motion.span
                                         className="absolute -bottom-1 left-0 h-1 bg-white"

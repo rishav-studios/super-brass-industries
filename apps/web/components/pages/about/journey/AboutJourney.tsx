@@ -4,7 +4,7 @@ import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import BackgroundNoise from "@/components/shared/BackgroundNoise";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import {
     AnimatePresence,
     motion,
@@ -35,7 +35,7 @@ const MobileJourney = ({
             <Container className="relative z-10">
                 <Fade className="text-center max-w-2xl mx-auto mb-16">
                     <div className="flex justify-center">
-                        <EyeBrowSimple light>{t("journey.eyebrow")}</EyeBrowSimple>
+                        <EyeBrow light>{t("journey.eyebrow")}</EyeBrow>
                     </div>
                     <h2 className="text-3xl font-semibold tracking-tight text-white mt-4 leading-[1.12]">
                         {t("journey.heading")}
@@ -138,7 +138,7 @@ const DesktopJourney = ({
 
                 {/* ── 2. Header ── */}
                 <div className=" top-10 left-0 right-0 flex flex-col items-center z-10 px-8">
-                    <EyeBrowSimple>{t("journey.eyebrow")}</EyeBrowSimple>
+                    <EyeBrow>{t("journey.eyebrow")}</EyeBrow>
                     <h2 className="mt-4 text-4xl xl:text-5xl font-semibold tracking-tight text-foreground text-center leading-[1.12] max-w-3xl">
                         {t("journey.heading")}
                     </h2>

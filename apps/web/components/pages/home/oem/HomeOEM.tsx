@@ -47,7 +47,7 @@ const HomeOEM = () => {
                 {/* ── Top: EyeBrow + Heading + Paragraph ── */}
                 <div className="max-w-3xl mb-16 lg:mb-20">
                     <Fade>
-                        <EyeBrow>{t('eyebrow')}</EyeBrow>
+                        <EyeBrow light className="backdrop-blur">{t('eyebrow')}</EyeBrow>
                     </Fade>
 
                     <h2 className="text-5xl sm:text-6xl lg:text-7xl flex flex-col font-bold tracking-tight text-white leading-[1.05]">

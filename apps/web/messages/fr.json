@@ -30,7 +30,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "Certifié ISO 9001:2015 • Jamnagar, Inde",
+    "eyebrow": "Certifié ISO 9001:2015",
     "titleLine1": "Composants en laiton",
     "titleLine2": "de précision,",
     "titleLine3": "Conçus",
@@ -91,16 +91,46 @@
     "eyebrow": "Secteurs",
     "heading": "Secteurs que nous servons",
     "industries": {
-      "automotive": { "name": "Automobile", "desc": "Systèmes de carburant, freinage, capteurs et composants moteur pour OEM et Tier-1." },
-      "electrical": { "name": "Électrique & Électronique", "desc": "Broches, bornes, contacts et connecteurs pour appareillages et appareils." },
-      "gas": { "name": "Gaz & Énergie", "desc": "Vannes, buses et pièces de régulateur critiques pour la sécurité GPL et GNC." },
-      "plumbing": { "name": "Plomberie & Sanitaire", "desc": "Raccords étanches, inserts et composants de vanne pour systèmes hydrauliques." },
-      "marine": { "name": "Marine", "desc": "Corps de connecteurs de précision et composants matériels RF." },
-      "construction": { "name": "Construction", "desc": "Quincaillerie architecturale, ancrages et solutions de fixation." },
-      "agriculture": { "name": "Agriculture", "desc": "Buses de pulvérisation, raccords d'irrigation et composants de pompe." },
-      "railways": { "name": "Chemins de fer", "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes." },
-      "defence": { "name": "Défense", "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes." },
-      "aerospace": { "name": "Aérospatiale", "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes." }
+      "automotive": {
+        "name": "Automobile",
+        "desc": "Systèmes de carburant, freinage, capteurs et composants moteur pour OEM et Tier-1."
+      },
+      "electrical": {
+        "name": "Électrique & Électronique",
+        "desc": "Broches, bornes, contacts et connecteurs pour appareillages et appareils."
+      },
+      "gas": {
+        "name": "Gaz & Énergie",
+        "desc": "Vannes, buses et pièces de régulateur critiques pour la sécurité GPL et GNC."
+      },
+      "plumbing": {
+        "name": "Plomberie & Sanitaire",
+        "desc": "Raccords étanches, inserts et composants de vanne pour systèmes hydrauliques."
+      },
+      "marine": {
+        "name": "Marine",
+        "desc": "Corps de connecteurs de précision et composants matériels RF."
+      },
+      "construction": {
+        "name": "Construction",
+        "desc": "Quincaillerie architecturale, ancrages et solutions de fixation."
+      },
+      "agriculture": {
+        "name": "Agriculture",
+        "desc": "Buses de pulvérisation, raccords d'irrigation et composants de pompe."
+      },
+      "railways": {
+        "name": "Chemins de fer",
+        "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes."
+      },
+      "defence": {
+        "name": "Défense",
+        "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes."
+      },
+      "aerospace": {
+        "name": "Aérospatiale",
+        "desc": "Composants haute fiabilité fabriqués selon des spécifications strictes."
+      }
     }
   },
   "HomeStatistics": {
@@ -240,9 +270,18 @@
       "desc": "Livrer des composants en laiton sans défaut dans les délais, à chaque fois — par un investissement continu dans les machines et la métrologie, un contrôle rigoureux des processus, des partenariats honnêtes avec nos clients, et le développement incessant de nos collaborateurs."
     },
     "values": {
-      "quality": { "title": "Qualité sans compromis", "desc": "Chaque lot passe l'inspection dimensionnelle, des filets et de finition avant de quitter notre installation." },
-      "partnership": { "title": "Esprit de partenariat", "desc": "Nous agissons comme une extension de votre chaîne d'approvisionnement — tarification transparente, délais honnêtes, communication proactive." },
-      "investment": { "title": "Investissement continu", "desc": "Les bénéfices sont réinvestis dans les machines, la métrologie et les personnes, afin que notre capacité grandisse avec vos exigences." }
+      "quality": {
+        "title": "Qualité sans compromis",
+        "desc": "Chaque lot passe l'inspection dimensionnelle, des filets et de finition avant de quitter notre installation."
+      },
+      "partnership": {
+        "title": "Esprit de partenariat",
+        "desc": "Nous agissons comme une extension de votre chaîne d'approvisionnement — tarification transparente, délais honnêtes, communication proactive."
+      },
+      "investment": {
+        "title": "Investissement continu",
+        "desc": "Les bénéfices sont réinvestis dans les machines, la métrologie et les personnes, afin que notre capacité grandisse avec vos exigences."
+      }
     },
     "certificates": {
       "eyebrow": "Certifications & Conformité",

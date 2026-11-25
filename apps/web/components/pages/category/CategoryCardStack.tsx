@@ -1,17 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import Container from "@/components/layout/Container";
 import { CustomLink } from "@/components/shared/clickables/CustomLink";
 import { CATEGORIES, Category } from "@/constants/categories";
 import { CATEGORY_DETAILS, DetailedCategory } from "@/constants/category-details";
+import { cn } from "@super/ui/lib/utils";
 import {
     ArrowRight,
-    Sparkles,
-    ShieldCheck,
     Layers,
+    ShieldCheck,
+    Sparkles,
 } from "lucide-react";
-import { cn } from "@super/ui/lib/utils";
+import Image from "next/image";
 
 interface CategoryCardProps {
     category: Category;
@@ -63,10 +63,10 @@ function CategoryCard({
 
                     {/* Main Content Grid: Image + Details */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                        
+
                         {/* Left: Image Showcase */}
                         <div className="lg:col-span-5 relative group">
-                            <div className="relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-square w-full max-h-[200px] sm:max-h-[250px] lg:max-h-[300px] rounded-xl sm:rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm">
+                            <div className="relative aspect-16/10 sm:aspect-4/3 lg:aspect-square w-full max-h-50 sm:max-h-62.5 lg:max-h-75 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm">
                                 <Image
                                     src={category.image}
                                     alt={category.title}

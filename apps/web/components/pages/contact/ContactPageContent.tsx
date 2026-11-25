@@ -1,12 +1,11 @@
 "use client";
 
+import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
-import ContactHero from "./ContactHero";
 import ContactForm from "./ContactForm";
+import ContactHero from "./ContactHero";
 import ContactInfo from "./ContactInfo";
-import HomeCTA from "@/components/pages/home/cta/HomeCTA";
-import Fade from "@/components/animations/Fade";
 
 export default function ContactPageContent() {
     return (
@@ -31,8 +30,6 @@ export default function ContactPageContent() {
                 </Container>
             </Section>
 
-            {/* Bottom Call to Action */}
-            <HomeCTA />
         </div>
     );
 }

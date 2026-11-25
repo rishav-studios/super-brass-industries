@@ -30,7 +30,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "ISO 9001:2015 Zertifiziert • Jamnagar, Indien",
+    "eyebrow": "ISO 9001:2015 Zertifiziert",
     "titleLine1": "Präzisions-",
     "titleLine2": "Messingkomponenten,",
     "titleLine3": "Entwickelt",
@@ -91,16 +91,46 @@
     "eyebrow": "Branchen",
     "heading": "Branchen, die wir bedienen",
     "industries": {
-      "automotive": { "name": "Automobil", "desc": "Kraftstoffsysteme, Bremsen, Sensoren und Motorkomponenten für OEMs und Tier-1-Zulieferer." },
-      "electrical": { "name": "Elektro & Elektronik", "desc": "Stifte, Klemmen, Kontakte und Verbinder für Schaltanlagen und Geräte." },
-      "gas": { "name": "Gas & Energie", "desc": "Sicherheitskritische Ventile, Düsen und Reglerteile für LPG und CNG." },
-      "plumbing": { "name": "Sanitär & Installation", "desc": "Lecksichere Armaturen, Einsätze und Ventilkomponenten für Wassersysteme." },
-      "marine": { "name": "Marine", "desc": "Präzisions-Verbindergehäuse und HF-Hardwarekomponenten." },
-      "construction": { "name": "Bauwesen", "desc": "Architekturzubehör, Anker und Befestigungslösungen." },
-      "agriculture": { "name": "Landwirtschaft", "desc": "Sprühdüsen, Bewässerungsarmaturen und Pumpenkomponenten." },
-      "railways": { "name": "Schienenverkehr", "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt." },
-      "defence": { "name": "Verteidigung", "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt." },
-      "aerospace": { "name": "Luft- und Raumfahrt", "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt." }
+      "automotive": {
+        "name": "Automobil",
+        "desc": "Kraftstoffsysteme, Bremsen, Sensoren und Motorkomponenten für OEMs und Tier-1-Zulieferer."
+      },
+      "electrical": {
+        "name": "Elektro & Elektronik",
+        "desc": "Stifte, Klemmen, Kontakte und Verbinder für Schaltanlagen und Geräte."
+      },
+      "gas": {
+        "name": "Gas & Energie",
+        "desc": "Sicherheitskritische Ventile, Düsen und Reglerteile für LPG und CNG."
+      },
+      "plumbing": {
+        "name": "Sanitär & Installation",
+        "desc": "Lecksichere Armaturen, Einsätze und Ventilkomponenten für Wassersysteme."
+      },
+      "marine": {
+        "name": "Marine",
+        "desc": "Präzisions-Verbindergehäuse und HF-Hardwarekomponenten."
+      },
+      "construction": {
+        "name": "Bauwesen",
+        "desc": "Architekturzubehör, Anker und Befestigungslösungen."
+      },
+      "agriculture": {
+        "name": "Landwirtschaft",
+        "desc": "Sprühdüsen, Bewässerungsarmaturen und Pumpenkomponenten."
+      },
+      "railways": {
+        "name": "Schienenverkehr",
+        "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt."
+      },
+      "defence": {
+        "name": "Verteidigung",
+        "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt."
+      },
+      "aerospace": {
+        "name": "Luft- und Raumfahrt",
+        "desc": "Hochzuverlässige Komponenten nach strengen Spezifikationen gefertigt."
+      }
     }
   },
   "HomeStatistics": {
@@ -240,9 +270,18 @@
       "desc": "Pünktlich fehlerfreie Messingkomponenten zu liefern — durch kontinuierliche Investitionen in Maschinen und Messtechnik, rigorose Prozesskontrolle, ehrliche Partnerschaften mit unseren Kunden und die unaufhörliche Entwicklung unserer Mitarbeiter."
     },
     "values": {
-      "quality": { "title": "Kompromisslose Qualität", "desc": "Jede Charge durchläuft Maß-, Gewinde- und Oberflächenprüfung, bevor sie unsere Anlage verlässt." },
-      "partnership": { "title": "Partnerschaftliches Denken", "desc": "Wir agieren als Erweiterung Ihrer Lieferkette — transparente Preise, ehrliche Lieferzeiten, proaktive Kommunikation." },
-      "investment": { "title": "Kontinuierliche Investitionen", "desc": "Gewinne fließen zurück in Maschinen, Messtechnik und Menschen, damit unsere Fähigkeiten mit Ihren Anforderungen wachsen." }
+      "quality": {
+        "title": "Kompromisslose Qualität",
+        "desc": "Jede Charge durchläuft Maß-, Gewinde- und Oberflächenprüfung, bevor sie unsere Anlage verlässt."
+      },
+      "partnership": {
+        "title": "Partnerschaftliches Denken",
+        "desc": "Wir agieren als Erweiterung Ihrer Lieferkette — transparente Preise, ehrliche Lieferzeiten, proaktive Kommunikation."
+      },
+      "investment": {
+        "title": "Kontinuierliche Investitionen",
+        "desc": "Gewinne fließen zurück in Maschinen, Messtechnik und Menschen, damit unsere Fähigkeiten mit Ihren Anforderungen wachsen."
+      }
     },
     "certificates": {
       "eyebrow": "Zertifizierungen & Konformität",

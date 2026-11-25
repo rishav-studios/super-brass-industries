@@ -4,7 +4,7 @@ import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import BackgroundNoise from "@/components/shared/BackgroundNoise";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { icons } from "@super/ui";
 import { useTranslations } from "next-intl";
 import { ComponentType } from "react";
@@ -68,7 +68,7 @@ const HomeWhyUs = () => {
             <Container className="relative z-10">
                 <div className="mb-16">
                     <Fade>
-                        <EyeBrowSimple>{t('eyebrow')}</EyeBrowSimple>
+                        <EyeBrow>{t('eyebrow')}</EyeBrow>
                         <h2 className="text-3xl md:text-5xl font-semibold tracking-tight max-w-2xl mb-4 text-[#1a2845] mt-4">
                             {t('heading')}
                         </h2>

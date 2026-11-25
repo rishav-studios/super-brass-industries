@@ -2,11 +2,11 @@
 
 import { CATEGORIES } from "@/constants/categories";
 import { cn } from "@super/ui/lib/utils";
+import { useTranslations } from "next-intl";
 import { ReactNode } from "react";
 import Fade from "../animations/Fade";
 import { CustomLink } from "../shared/clickables/CustomLink";
 import Container from "./Container";
-import { useTranslations } from "next-intl";
 
 const FOOTER_LINKS = {
     company: [
@@ -15,9 +15,9 @@ const FOOTER_LINKS = {
         { id: "company-contact", label: "Contact", href: "/contact" },
     ],
     legal: [
-        { id: "legal-privacy", label: "Privacy Policy", href: "/privacy" },
+        { id: "legal-privacy", label: "Privacy Policy", href: "/privacy-policy" },
         { id: "legal-terms", label: "Terms of Service", href: "/terms" },
-        { id: "legal-quality", label: "Quality Policy", href: "/quality" },
+        // { id: "legal-quality", label: "Quality Policy", href: "/quality" },
     ],
     socials: [
         {
@@ -87,7 +87,7 @@ const Footer = () => {
             { id: "company-contact", label: t('links.contact'), href: "/contact" },
         ],
         legal: [
-            { id: "legal-privacy", label: t('links.privacy'), href: "/privacy" },
+            { id: "legal-privacy", label: t('links.privacy'), href: "/privacy-policy" },
             { id: "legal-terms", label: t('links.terms'), href: "/terms" },
             { id: "legal-quality", label: t('links.quality'), href: "/quality" },
         ],
@@ -155,17 +155,17 @@ const Footer = () => {
                     <Fade delay={0.3} className="lg:col-span-3">
                         <Heading>{t('contactUs')}</Heading>
                         <div className="space-y-4 text-slate-600 font-medium  ">
-                            <CustomLink className="leading-relaxed inline-flex">
+                            <CustomLink className="leading-relaxed w-max">
                                 Jamnagar, Gujarat, India
                             </CustomLink>
-                            <CustomLink target="_blank" href="mailto:info@superbrassindustries.com" className="inline-flex">
+                            <CustomLink target="_blank" href="mailto:info@superbrassindustries.com" className="w-max">
                                 info@superbrassindustries.com
                             </CustomLink>
-                            <CustomLink target="_blank" href="tel:+918320776463" className="inline-flex">
+                            <CustomLink target="_blank" href="tel:+91832077463" className="w-max" >
                                 +91 8320776463
                             </CustomLink>
 
-                            <div className="pt-5 mt-5 border-t border-slate-100">
+                            <div className="pt-5 mt-5 border-t border-slate-200">
                                 <Heading>{t('businessHours')}</Heading>
                                 <p>{t('businessHoursValue').split('\n').map((line: string, i: number) => <span key={i}>{line}{i === 0 && <br />}</span>)}</p>
                             </div>

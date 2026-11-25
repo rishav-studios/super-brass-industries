@@ -29,10 +29,11 @@ type NavLink = {
 }
 
 const NAV_LINK_DEFS: Omit<NavLink, 'name'>[] = [
-    { href: "/home", type: "link", key: "home" },
+    // { href: "/home", type: "link", key: "home" },
     { href: "/about", type: "link", key: "about" },
     { href: "/categories", type: "dropdown", key: "categories" },
     { href: "/contact", type: "link", key: "contact" },
+    { href: "/blog", type: "link", key: "blog" },
 ] as any;
 
 // Scroll range: transformation starts at 0px and completes at 150px
@@ -199,7 +200,7 @@ const Navbar = ({ facilityCategories = [] }: NavbarProps) => {
             {/* <MobileNavigation isOpen={isMobileOpen} setIsOpen={setIsMobileOpen} facilityCategories={facilityCategories} /> */}
             <motion.nav
                 style={{ y }}
-                className="flex fixed left-0 right-0 z-50 w-full pointer-events-auto"
+                className="flex fixed left-0 right-0 z-9999 w-full pointer-events-auto"
             >
                 <motion.div
                     style={{

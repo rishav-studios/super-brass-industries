@@ -4,6 +4,7 @@
     "about": "About",
     "categories": "Categories",
     "contact": "Contact",
+    "blog": "Blog",
     "requestQuote": "Request a Quote"
   },
   "Footer": {
@@ -30,7 +31,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "ISO 9001:2015 Certified • Jamnagar, India",
+    "eyebrow": "ISO 9001:2015 Certified",
     "titleLine1": "Precision Brass",
     "titleLine2": "Components,",
     "titleLine3": "Engineered",
@@ -219,9 +220,14 @@
       "subtitle": "Since 2021, we have manufactured precision brass components for companies that cannot afford a single defective part. This is our story."
     },
     "intro": {
-      "eyebrow": "Our Foundation",
+      "eyebrow": "About Super Brass",
+      "statementStart": "Super Brass Industries manufactures and supplies ",
+      "statementHighlight": "precision brass components",
+      "statementEnd": " for industries like automotive, electrical, gas, and plumbing.",
+      "body": "Established in Jamnagar in 2012, every component we produce is CNC-machined under strict in-house quality control to withstand corrosion, high pressure, and continuous OEM operation — reducing supply-chain risk.",
+      "cta": "Explore Categories",
       "heading": "A young company with an old-school obsession: getting it right",
-      "p1": "Super Brass Industries was founded in 2021 in Jamnagar, Gujarat — the undisputed brass capital of India. Our founders grew up around lathes and turning centres, and started the company with a simple conviction: global buyers deserve a supplier who treats their drawing like a contract.",
+      "p1": "Super Brass Industries was founded in 2012 in Jamnagar, Gujarat — the undisputed brass capital of India. Our founders grew up around lathes and turning centres, and started the company with a simple conviction: global buyers deserve a supplier who treats their drawing like a contract.",
       "p2": "Today we operate a modern facility with CNC turning centres, high-speed traub machines, thread rolling, knurling and a dedicated quality lab. As OEM manufacturers, we serve automotive, electrical, gas and plumbing industry customers directly — with no trading layer in between.",
       "stats": {
         "established": "Established",

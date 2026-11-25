@@ -4,7 +4,7 @@ import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import { Arrow, CustomLink } from "@/components/shared/clickables/CustomLink";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@super/ui/components/shadcn/accordion";
 import { useTranslations } from "next-intl";
 
@@ -21,12 +21,12 @@ const HomeFAQ = () => {
     ];
 
     return (
-        <Section data-testid="faq-section" className="bg-white">
+        <Section data-testid="faq-section" className="bg-white min-h-max">
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                     <div className="lg:col-span-4">
                         <Fade>
-                            <EyeBrowSimple className="mb-2">{t('eyebrow')}</EyeBrowSimple>
+                            <EyeBrow>{t('eyebrow')}</EyeBrow>
                             <h2 className="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-[#1a2845] leading-[1.12]">
                                 {t('heading')}
                             </h2>

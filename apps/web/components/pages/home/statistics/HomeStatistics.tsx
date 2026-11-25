@@ -4,7 +4,7 @@ import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import { CustomLink } from "@/components/shared/clickables/CustomLink";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { icons } from "@super/ui";
 import { animate, Easing, motion, useInView } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -71,12 +71,12 @@ const HomeStatistics = () => {
 
             <Container className="relative">
                 <Fade className="mb-16 max-w-3xl">
-                    <EyeBrowSimple className="text-white mb-2" light>{t('eyebrow')}</EyeBrowSimple>
+                    <EyeBrow light>{t('eyebrow')}</EyeBrow>
                     <h2 className="font-heading text-3xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]">
                         {t('headingStart')}{' '}
-                        <span className="relative inline-block italic text-amber-300">
+                        <span className="relative inline-block">
                             {t('headingItalic')}
-                            <span className="absolute -bottom-1 left-0 h-0.75 w-full bg-amber-300/70" />
+                            <span className="absolute -bottom-1 left-0 h-0.75 w-full bg-white" />
                         </span>{' '}
                         {t('headingEnd')}
                     </h2>
@@ -88,7 +88,7 @@ const HomeStatistics = () => {
                 {/* Timeline rail */}
                 <div className="relative">
                     <motion.div
-                        className="absolute z-10 inset-0 top-1.75 h-px bg-linear-to-r from-amber-300/60 via-white/25 to-transparent origin-left"
+                        className="absolute z-10 inset-0 top-1.75 h-px bg-linear-to-r from-white via-white/25 to-transparent origin-left"
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1, }}
                         viewport={{ amount: 0.1 }}
@@ -150,7 +150,7 @@ const HomeStatistics = () => {
                     <CustomLink
                         href="/quote"
                         variant="hover-underline"
-                        className="text-amber-300 group hover:text-white transition-colors"
+                        className=" group text-white hover:text-white transition-colors"
                         data-testid="stats-cta"
                     >
                         {t('cta')}

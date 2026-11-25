@@ -19,12 +19,12 @@ type EyeBrowProps = {
     light?: boolean
 }
 
-export const EyeBrow = ({ children, className }: EyeBrowProps) => {
+export const EyeBrow = ({ children, className, light }: EyeBrowProps) => {
     return (
 
-        <div className={cn("inline-flex items-center rounded-[4px] gap-2 border border-white/25 bg-white/5 backdrop-blur px-4 py-2 mb-8", className)}>
-            <span className="h-2 w-2 bg-white animate-pulse" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+        <div className={cn("inline-flex items-center rounded-sm gap-2 px-4 py-2 mb-5", className, light ? "bg-white/5 border border-white/25" : "bg-black/5 border border-black/25")}>
+            <span className={cn("h-2 w-2  animate-pulse", light ? "bg-white" : "bg-primary")} />
+            <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", light ? "text-white" : "text-black")}>
                 {children}
             </span>
         </div>

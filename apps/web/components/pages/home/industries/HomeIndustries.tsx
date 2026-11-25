@@ -1,7 +1,7 @@
 "use client"
 
 import Container from "@/components/layout/Container";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { AnimatePresence, Easing, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
@@ -74,7 +74,7 @@ const HomeIndustries = () => {
                     <div className="flex items-center justify-between">
                         <div className="">
 
-                            <EyeBrowSimple light>{t('eyebrow')}</EyeBrowSimple>
+                            <EyeBrow light className="backdrop-blur">{t('eyebrow')}</EyeBrow>
                             <h2 className="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-white max-w-xl leading-[1.12]">
                                 {t('heading')}
                             </h2>

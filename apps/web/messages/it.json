@@ -30,7 +30,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "Certificato ISO 9001:2015 • Jamnagar, India",
+    "eyebrow": "Certificato ISO 9001:2015",
     "titleLine1": "Componenti in ottone",
     "titleLine2": "di precisione,",
     "titleLine3": "Progettati",
@@ -91,16 +91,46 @@
     "eyebrow": "Settori",
     "heading": "Settori che serviamo",
     "industries": {
-      "automotive": { "name": "Automotive", "desc": "Sistemi carburante, freni, sensori e componenti motore per OEM e Tier-1." },
-      "electrical": { "name": "Elettrico ed Elettronico", "desc": "Pin, terminali, contatti e connettori per quadri elettrici e apparecchi." },
-      "gas": { "name": "Gas ed Energia", "desc": "Valvole, ugelli e parti di regolatori critici per sicurezza in GPL e GNC." },
-      "plumbing": { "name": "Idraulica e Sanitario", "desc": "Raccordi a tenuta, inserti e componenti valvola per impianti idrici." },
-      "marine": { "name": "Marino", "desc": "Corpi connettori di precisione e componenti hardware RF." },
-      "construction": { "name": "Edilizia", "desc": "Ferramenta architettonica, ancoraggi e soluzioni di fissaggio." },
-      "agriculture": { "name": "Agricoltura", "desc": "Ugelli per irrorazione, raccordi per irrigazione e componenti pompe." },
-      "railways": { "name": "Ferroviario", "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose." },
-      "defence": { "name": "Difesa", "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose." },
-      "aerospace": { "name": "Aerospaziale", "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose." }
+      "automotive": {
+        "name": "Automotive",
+        "desc": "Sistemi carburante, freni, sensori e componenti motore per OEM e Tier-1."
+      },
+      "electrical": {
+        "name": "Elettrico ed Elettronico",
+        "desc": "Pin, terminali, contatti e connettori per quadri elettrici e apparecchi."
+      },
+      "gas": {
+        "name": "Gas ed Energia",
+        "desc": "Valvole, ugelli e parti di regolatori critici per sicurezza in GPL e GNC."
+      },
+      "plumbing": {
+        "name": "Idraulica e Sanitario",
+        "desc": "Raccordi a tenuta, inserti e componenti valvola per impianti idrici."
+      },
+      "marine": {
+        "name": "Marino",
+        "desc": "Corpi connettori di precisione e componenti hardware RF."
+      },
+      "construction": {
+        "name": "Edilizia",
+        "desc": "Ferramenta architettonica, ancoraggi e soluzioni di fissaggio."
+      },
+      "agriculture": {
+        "name": "Agricoltura",
+        "desc": "Ugelli per irrorazione, raccordi per irrigazione e componenti pompe."
+      },
+      "railways": {
+        "name": "Ferroviario",
+        "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose."
+      },
+      "defence": {
+        "name": "Difesa",
+        "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose."
+      },
+      "aerospace": {
+        "name": "Aerospaziale",
+        "desc": "Componenti ad alta affidabilità fabbricati secondo specifiche rigorose."
+      }
     }
   },
   "HomeStatistics": {
@@ -240,9 +270,18 @@
       "desc": "Consegnare componenti in ottone privi di difetti in tempo, ogni volta — attraverso l'investimento continuo in macchinari e metrologia, il rigoroso controllo dei processi, le partnership oneste con i nostri clienti e lo sviluppo incessante del nostro personale."
     },
     "values": {
-      "quality": { "title": "Qualità senza compromessi", "desc": "Ogni lotto supera l'ispezione dimensionale, dei filetti e della finitura prima di lasciare il nostro impianto." },
-      "partnership": { "title": "Mentalità di partnership", "desc": "Agiamo come un'estensione della tua catena di fornitura — prezzi trasparenti, tempi di consegna onesti, comunicazione proattiva." },
-      "investment": { "title": "Investimento continuo", "desc": "I profitti vengono reinvestiti in macchine, metrologia e persone, in modo che la nostra capacità cresca con i tuoi requisiti." }
+      "quality": {
+        "title": "Qualità senza compromessi",
+        "desc": "Ogni lotto supera l'ispezione dimensionale, dei filetti e della finitura prima di lasciare il nostro impianto."
+      },
+      "partnership": {
+        "title": "Mentalità di partnership",
+        "desc": "Agiamo come un'estensione della tua catena di fornitura — prezzi trasparenti, tempi di consegna onesti, comunicazione proattiva."
+      },
+      "investment": {
+        "title": "Investimento continuo",
+        "desc": "I profitti vengono reinvestiti in macchine, metrologia e persone, in modo che la nostra capacità cresca con i tuoi requisiti."
+      }
     },
     "certificates": {
       "eyebrow": "Certificazioni e conformità",

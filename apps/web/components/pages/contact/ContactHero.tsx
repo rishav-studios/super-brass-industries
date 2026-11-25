@@ -2,8 +2,7 @@
 
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { Clock, Cpu, Globe2, ShieldCheck } from "lucide-react";
 import { Easing, motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -33,11 +32,9 @@ const ContactHero = () => {
                     className="object-cover opacity-20 filter grayscale"
                 />
             </div>
-            <div className="absolute inset-0 bg-linear-to-b from-[#0f172a] via-primary/95 to-primary" />
+            <div className="absolute inset-0 bg-primary" />
             <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] bg-size-[32px_32px] opacity-10 pointer-events-none" />
 
-            {/* Top Bar PageHeader */}
-            <PageHeader className="relative z-10" style={{ backgroundColor: "transparent", color: "#fff" }} />
 
             <Container className="relative pt-48 pb-24 lg:pt-56 lg:pb-28">
                 <motion.div
@@ -46,7 +43,7 @@ const ContactHero = () => {
                     transition={{ duration: 0.7 }}
                     className="max-w-4xl"
                 >
-                    <EyeBrowSimple light>{t('hero.eyebrow')}</EyeBrowSimple>
+                    <EyeBrow light>{t('hero.eyebrow')}</EyeBrow>
 
                     <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mt-6">
                         <span className="block overflow-hidden pb-2">
@@ -57,7 +54,7 @@ const ContactHero = () => {
                                 transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
                             >
                                 {t('hero.titleStart')}
-                                <span className="text-amber-400 underline decoration-amber-400/40 decoration-wavy underline-offset-8">
+                                <span className="relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto" >
                                     {t('hero.titleHighlight')}
                                 </span>
                             </motion.span>
@@ -86,7 +83,7 @@ const ContactHero = () => {
                                 className={`py-4 px-4 sm:px-6 flex items-center gap-3.5 ${i !== 0 ? 'border-l border-white/10' : ''
                                     }`}
                             >
-                                <div className="p-2 rounded-lg bg-amber-400/10 text-amber-400 shrink-0">
+                                <div className="p-2 rounded-lg bg-white text-primary shrink-0">
                                     <Icon className="w-5 h-5" />
                                 </div>
                                 <div className="min-w-0">

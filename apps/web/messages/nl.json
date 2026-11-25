@@ -30,7 +30,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "ISO 9001:2015 Gecertificeerd • Jamnagar, India",
+    "eyebrow": "ISO 9001:2015 Gecertificeerd",
     "titleLine1": "Precisie",
     "titleLine2": "Messingcomponenten,",
     "titleLine3": "Ontworpen",
@@ -91,16 +91,46 @@
     "eyebrow": "Sectoren",
     "heading": "Sectoren die wij bedienen",
     "industries": {
-      "automotive": { "name": "Automotive", "desc": "Brandstof systemen, remmen, sensoren en motorcomponenten voor OEM's en Tier-1's." },
-      "electrical": { "name": "Elektro en Elektronica", "desc": "Pinnen, klemmen, contacten en connectoren voor schakelkasten en apparaten." },
-      "gas": { "name": "Gas en Energie", "desc": "Veiligheidskritische kleppen, sproeiers en regelaaronderdelen voor LPG en CNG." },
-      "plumbing": { "name": "Sanitair en Installatie", "desc": "Lekvrije fittingen, inserts en kleponderdelen voor watersystemen." },
-      "marine": { "name": "Marine", "desc": "Precisie connectorkassen en RF hardwarecomponenten." },
-      "construction": { "name": "Bouw", "desc": "Architectonisch beslag, ankers en bevestigingsoplossingen." },
-      "agriculture": { "name": "Landbouw", "desc": "Sproeiersproeiers, irrigatiefittingen en pompcomponenten." },
-      "railways": { "name": "Spoorwegen", "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties." },
-      "defence": { "name": "Defensie", "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties." },
-      "aerospace": { "name": "Lucht- en Ruimtevaart", "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties." }
+      "automotive": {
+        "name": "Automotive",
+        "desc": "Brandstof systemen, remmen, sensoren en motorcomponenten voor OEM's en Tier-1's."
+      },
+      "electrical": {
+        "name": "Elektro en Elektronica",
+        "desc": "Pinnen, klemmen, contacten en connectoren voor schakelkasten en apparaten."
+      },
+      "gas": {
+        "name": "Gas en Energie",
+        "desc": "Veiligheidskritische kleppen, sproeiers en regelaaronderdelen voor LPG en CNG."
+      },
+      "plumbing": {
+        "name": "Sanitair en Installatie",
+        "desc": "Lekvrije fittingen, inserts en kleponderdelen voor watersystemen."
+      },
+      "marine": {
+        "name": "Marine",
+        "desc": "Precisie connectorkassen en RF hardwarecomponenten."
+      },
+      "construction": {
+        "name": "Bouw",
+        "desc": "Architectonisch beslag, ankers en bevestigingsoplossingen."
+      },
+      "agriculture": {
+        "name": "Landbouw",
+        "desc": "Sproeiersproeiers, irrigatiefittingen en pompcomponenten."
+      },
+      "railways": {
+        "name": "Spoorwegen",
+        "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties."
+      },
+      "defence": {
+        "name": "Defensie",
+        "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties."
+      },
+      "aerospace": {
+        "name": "Lucht- en Ruimtevaart",
+        "desc": "Hoogbetrouwbare componenten gefabriceerd op basis van strikte specificaties."
+      }
     }
   },
   "HomeStatistics": {
@@ -240,9 +270,18 @@
       "desc": "Foutloze messingcomponenten op tijd leveren, elke keer — door continue investering in machines en metrologie, rigoureuze procescontrole, eerlijke partnerschappen met onze klanten, en de voortdurende ontwikkeling van onze mensen."
     },
     "values": {
-      "quality": { "title": "Compromisloze kwaliteit", "desc": "Elke batch doorloopt dimensionale, schroefdraard- en afwerkinspectie voordat het onze faciliteit verlaat." },
-      "partnership": { "title": "Partnerschapsmentaliteit", "desc": "We fungeren als een verlengstuk van uw toeleveringsketen — transparante prijsstelling, eerlijke levertijden, proactieve communicatie." },
-      "investment": { "title": "Continue investering", "desc": "Winsten gaan terug naar machines, metrologie en mensen, zodat onze capaciteit groeit met uw vereisten." }
+      "quality": {
+        "title": "Compromisloze kwaliteit",
+        "desc": "Elke batch doorloopt dimensionale, schroefdraard- en afwerkinspectie voordat het onze faciliteit verlaat."
+      },
+      "partnership": {
+        "title": "Partnerschapsmentaliteit",
+        "desc": "We fungeren als een verlengstuk van uw toeleveringsketen — transparante prijsstelling, eerlijke levertijden, proactieve communicatie."
+      },
+      "investment": {
+        "title": "Continue investering",
+        "desc": "Winsten gaan terug naar machines, metrologie en mensen, zodat onze capaciteit groeit met uw vereisten."
+      }
     },
     "certificates": {
       "eyebrow": "Certificeringen en naleving",

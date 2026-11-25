@@ -1,94 +1,175 @@
 "use client";
 
 import Container from "@/components/layout/Container";
-import { EyeBrowSimple } from "@/components/shared/SectionHeader";
+import { EyeBrow } from "@/components/shared/SectionHeader";
 import { CATEGORIES, Category } from "@/constants/categories";
+import { Link } from "@/i18n/navigation";
 import { icons } from "@super/ui";
 import { motion, MotionValue, useScroll, useTransform } from "motion/react";
-import { Link } from "@/i18n/navigation";
-import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 
 const HomeCategories = () => {
-    const t = useTranslations('HomeCategories');
-    const wrapRef = useRef(null);
-    const [cardVw, setCardVw] = useState(33.3333);
+    const t = useTranslations("HomeCategories");
+    const containerRef = useRef<HTMLDivElement>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
+    const [scrollDistance, setScrollDistance] = useState(0);
 
+    // Measure total horizontal track travel distance so the user must scroll through ALL cards
     useEffect(() => {
-        const calc = () => {
-            const w = window.innerWidth;
-            setCardVw(w < 640 ? 84 : w < 1024 ? 50 : 33.3333);
+        const updateDistance = () => {
+            if (trackRef.current) {
+                const totalTrackWidth = trackRef.current.scrollWidth;
+                const viewWidth = window.innerWidth;
+                // Last card lands in view with generous end margin before unpinning
+                const distance = Math.max(0, totalTrackWidth - viewWidth + (viewWidth < 768 ? 40 : 120));
+                setScrollDistance(distance);
+            }
         };
-        calc();
-        window.addEventListener('resize', calc);
-        return () => window.removeEventListener('resize', calc);
+
+        updateDistance();
+        window.addEventListener("resize", updateDistance);
+
+        let observer: ResizeObserver | null = null;
+        if (typeof ResizeObserver !== "undefined" && trackRef.current) {
+            observer = new ResizeObserver(updateDistance);
+            observer.observe(trackRef.current);
+        }
+
+        const timer = setTimeout(updateDistance, 400);
+
+        return () => {
+            window.removeEventListener("resize", updateDistance);
+            observer?.disconnect();
+            clearTimeout(timer);
+        };
     }, []);
 
-    const distance = Math.max(0, CATEGORIES.length * cardVw - 86);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"],
+    });
 
-    const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start start', 'end end'] });
-    const x = useTransform(scrollYProgress, [0, 1], ['5%', `-${distance}vw`]);
-
-    // Derive current card index from scroll progress for the counter
+    // Webflow-style smooth horizontal translation
+    const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance]);
     const currentIndex = useTransform(scrollYProgress, [0, 1], [1, CATEGORIES.length]);
 
+    // Section height provides ample vertical scroll budget for all 8 cards
+    const sectionHeight =
+        scrollDistance > 0
+            ? `calc(100vh + ${Math.round(scrollDistance * 1.25)}px)`
+            : "400vh";
+
     return (
-        <section ref={wrapRef} style={{ minHeight: `${100 + distance * 1.1}vh` }} className="bg-[#f4f5f7] pb-24" data-testid="categories-section">
-            <div className="sticky top-0 h-screen w-full overflow-hidden  flex flex-col">
+        <section
+            ref={containerRef}
+            style={{ height: sectionHeight }}
+            className="relative bg-[#f8f9fc] border-t border-slate-200 py-16 lg:py-24"
+            data-testid="categories-section"
+        >
+            {/* Sticky Viewport Wrap */}
+            <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-8 sm:pt-10 pb-6 sm:pb-8">
+                {/* ── Top Header Area ── */}
+                <Container >
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b border-slate-200/80">
+                        <div>
+                            <EyeBrow>product categories</EyeBrow>
+                            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1a2845] leading-[1.15]">
+                                {t("heading")}
+                            </h2>
+                        </div>
 
-
-
-                {/* Header */}
-                <Container className="relative mt-24 lg:mt-24">
-                    <div className="">
-
-                        <EyeBrowSimple>{t('eyebrow')}</EyeBrowSimple>
-                        <h2 className="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-[#1a2845] max-w-xl leading-[1.12]">
-                            {t('heading')}
-                        </h2>
-
-                    </div>
-                    <div className="absolute w-full max-w-1/2 inset-0 top-1/2 translate-x-full">
-                        <div className="flex items-center gap-4">
-                            <div className="flex-1 h-0.75 w-full bg-slate-200 rounded-full overflow-hidden">
-                                <motion.div className="h-full bg-[#1a2845] rounded-full origin-left" style={{ scaleX: scrollYProgress }} />
+                        {/* Progress Bar & Live Counter */}
+                        <div className="flex items-center gap-5 sm:gap-6 self-start md:self-end">
+                            <div className="flex flex-col gap-1.5 w-36 sm:w-44">
+                                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                    <span className="font-medium">CATEGORIES</span>
+                                    <span className="text-[#1a2845] font-bold tabular-nums">
+                                        <CounterDisplay value={currentIndex} /> / {String(CATEGORIES.length).padStart(2, "0")}
+                                    </span>
+                                </div>
+                                <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                                    <motion.div
+                                        className="h-full bg-[#1a2845] rounded-full origin-left"
+                                        style={{ scaleX: scrollYProgress }}
+                                    />
+                                </div>
                             </div>
-                            <div className="flex items-baseline gap-1 shrink-0 tabular-nums">
-                                <motion.span className="text-sm font-bold text-[#1a2845]">
-                                    {/* Render as rounded integer */}
-                                    <CounterDisplay value={currentIndex} />
-                                </motion.span>
-                                <span className="text-xs text-slate-400 font-medium">
-                                    / {String(CATEGORIES.length).padStart(2, '0')}
-                                </span>
+
+                            <div className="flex items-center gap-2 text-xs font-mono text-slate-500 uppercase tracking-wider bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-2xs">
+                                <span>Scroll to browse</span>
+                                <icons.arrowRight className="w-3.5 h-3.5 text-[#1a2845]" />
                             </div>
                         </div>
                     </div>
                 </Container>
 
-                {/* Track */}
-                <div className="relative flex-1 flex items-center overflow-hidden mt-4">
-                    <motion.div className="flex gap-4 will-change-transform" style={{ x }}>
-                        {CATEGORIES.map((cat: Category, i) => (
-                            <div key={cat.slug} style={{ width: `${cardVw}vw` }} className="shrink-0 ">
+                {/* ── Horizontal Scroll Inner Track (Webflow-Style Cards) ── */}
+                <div className="relative w-full flex-1 flex items-end overflow-hidden my-auto pb-2 sm:pb-4">
+                    <motion.div
+                        ref={trackRef}
+                        style={{ x }}
+                        className="flex items-end will-change-transform pl-[max(1.5rem,calc((100vw-80rem)/2))] pr-16 lg:pr-24"
+                    >
+                        {CATEGORIES.map((cat: Category, i: number) => (
+                            <div
+                                key={cat.slug}
+                                className="w-[85vw] sm:w-[50vw] md:w-[42vw] lg:w-[30vw] xl:w-[28vw] shrink-0 mx-2.5 sm:mx-3.5 first:ml-0"
+                            >
                                 <Link
                                     href={`/categories/${cat.slug}`}
-                                    className="group flex flex-col bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#1a2845]/40 hover:shadow-xl transition-all duration-300"
+                                    className="group relative flex flex-col justify-between h-[68vh] sm:h-[72vh] min-h-120 max-h-160 bg-white rounded-lg border border-black/10 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 overflow-hidden"
                                     data-testid={`category-card-${cat.slug}`}
                                 >
-                                    <div className="relative h-72 min-h-50 overflow-hidden rounded-t-xl">
-                                        <img src={cat.image} alt={cat.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none" />
-                                        <div className="absolute inset-0 bg-transparent" />
-                                        <span className="absolute top-4 left-4 bg-muted backdrop-blur-sm px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-[0.15em] text-[#1a2845]">
-                                            {String(i + 1).padStart(2, '0')} / {String(CATEGORIES.length).padStart(2, '0')}
-                                        </span>
+                                    {/* ── Golden Ratio Media Wrapper (~61.8% height) ── */}
+                                    <div className="relative w-full h-[62%] overflow-hidden bg-linear-to-b from-slate-50 to-slate-100 flex items-center justify-center">
+                                        {/* Subtle radial blueprint dot grid */}
+                                        <div
+                                            className="absolute inset-0 opacity-[0.04] pointer-events-none"
+                                            style={{
+                                                backgroundImage: "radial-gradient(#1a2845 1.5px, transparent 1.5px)",
+                                                backgroundSize: "20px 20px",
+                                            }}
+                                        />
+
+                                        {/* Catalog Serial Number Badge */}
+                                        <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
+                                            <span className="font-mono text-xs font-bold text-slate-700 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-2xs border border-slate-200/80">
+                                                {String(i + 1).padStart(2, "0")} // {String(CATEGORIES.length).padStart(2, "0")}
+                                            </span>
+                                        </div>
+
+                                        {/* Product Image with smooth scale */}
+                                        <img
+                                            src={cat.image}
+                                            alt={cat.title}
+                                            className="w-full h-full object-cover filter drop-shadow-md group-hover:scale-108 transition-transform duration-700 ease-out pointer-events-none-"
+                                        />
                                     </div>
-                                    <div className="p-6">
-                                        <h3 className="font-heading text-lg font-bold text-[#1a2845]">{cat.title}</h3>
-                                        <p className="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-2">{cat.description}</p>
-                                        <span className="mt-5 inline-flex items-center text-xs font-semibold uppercase tracking-[0.15em] text-[#1a2845] group-hover:text-primary transition-colors">
-                                            {t('viewDetails')} <icons.arrowRight className="ml-1 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                                        </span>
+
+                                    {/* ── Content Wrapper (~38.2% height) ── */}
+                                    <div className="relative w-full flex-1 p-6 sm:p-8 flex flex-col justify-between bg-slate-50 z-10">
+                                        {/* Background hover reveal panel */}
+                                        <div className="absolute inset-0 bg-slate-100 origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out -z-10" />
+
+                                        <div>
+                                            <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#1a2845] transition-colors leading-snug line-clamp-1">
+                                                {cat.title}
+                                            </h3>
+                                            <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2">
+                                                {cat.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Bottom Action Footer */}
+                                        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-[#1a2845] group-hover:translate-x-1 transition-transform">
+                                                {t("viewDetails")}
+                                            </span>
+                                            <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-[#1a2845] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-2xs">
+                                                <icons.arrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                                            </div>
+                                        </div>
                                     </div>
                                 </Link>
                             </div>
@@ -96,11 +177,17 @@ const HomeCategories = () => {
                     </motion.div>
                 </div>
 
-
+                {/* ── Bottom Section Assurance ── */}
+                <Container className="w-full">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t border-slate-200/80 text-[11px] font-mono text-slate-400">
+                        <span>ISO 9001:2015 certified production • 100% batch inspected</span>
+                        <span>Custom geometries manufactured to customer drawing / sample</span>
+                    </div>
+                </Container>
             </div>
         </section>
     );
-}
+};
 
 /** Displays a MotionValue as a zero-padded integer (01, 02, …) */
 function CounterDisplay({ value }: { value: MotionValue<number> }) {
@@ -109,7 +196,8 @@ function CounterDisplay({ value }: { value: MotionValue<number> }) {
     useEffect(() => {
         const unsubscribe = value.on("change", (latest: number) => {
             if (ref.current) {
-                ref.current.textContent = String(Math.round(latest)).padStart(2, '0');
+                const rounded = Math.min(Math.max(1, Math.round(latest)), CATEGORIES.length);
+                ref.current.textContent = String(rounded).padStart(2, "0");
             }
         });
         return unsubscribe;
@@ -118,4 +206,4 @@ function CounterDisplay({ value }: { value: MotionValue<number> }) {
     return <span ref={ref}>01</span>;
 }
 
-export default HomeCategories
+export default HomeCategories;

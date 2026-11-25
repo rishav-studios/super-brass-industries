@@ -30,7 +30,7 @@
     }
   },
   "Hero": {
-    "eyebrow": "Certificado ISO 9001:2015 • Jamnagar, India",
+    "eyebrow": "Certificado ISO 9001:2015",
     "titleLine1": "Componentes de latón",
     "titleLine2": "de precisión,",
     "titleLine3": "Diseñados",
@@ -91,16 +91,46 @@
     "eyebrow": "Sectores",
     "heading": "Sectores a los que servimos",
     "industries": {
-      "automotive": { "name": "Automotriz", "desc": "Sistemas de combustible, frenos, sensores y componentes de motor para OEM y Tier-1." },
-      "electrical": { "name": "Eléctrico y Electrónico", "desc": "Pines, terminales, contactos y conectores para equipos eléctricos y electrodomésticos." },
-      "gas": { "name": "Gas y Energía", "desc": "Válvulas, boquillas y piezas de reguladores críticas para seguridad en GLP y GNC." },
-      "plumbing": { "name": "Fontanería y Saneamiento", "desc": "Accesorios estancos, insertos y componentes de válvulas para sistemas de agua." },
-      "marine": { "name": "Marina", "desc": "Cuerpos de conectores de precisión y componentes de hardware RF." },
-      "construction": { "name": "Construcción", "desc": "Herrajes arquitectónicos, anclajes y soluciones de fijación." },
-      "agriculture": { "name": "Agricultura", "desc": "Boquillas de pulverización, accesorios de irrigación y componentes de bomba." },
-      "railways": { "name": "Ferroviario", "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas." },
-      "defence": { "name": "Defensa", "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas." },
-      "aerospace": { "name": "Aeroespacial", "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas." }
+      "automotive": {
+        "name": "Automotriz",
+        "desc": "Sistemas de combustible, frenos, sensores y componentes de motor para OEM y Tier-1."
+      },
+      "electrical": {
+        "name": "Eléctrico y Electrónico",
+        "desc": "Pines, terminales, contactos y conectores para equipos eléctricos y electrodomésticos."
+      },
+      "gas": {
+        "name": "Gas y Energía",
+        "desc": "Válvulas, boquillas y piezas de reguladores críticas para seguridad en GLP y GNC."
+      },
+      "plumbing": {
+        "name": "Fontanería y Saneamiento",
+        "desc": "Accesorios estancos, insertos y componentes de válvulas para sistemas de agua."
+      },
+      "marine": {
+        "name": "Marina",
+        "desc": "Cuerpos de conectores de precisión y componentes de hardware RF."
+      },
+      "construction": {
+        "name": "Construcción",
+        "desc": "Herrajes arquitectónicos, anclajes y soluciones de fijación."
+      },
+      "agriculture": {
+        "name": "Agricultura",
+        "desc": "Boquillas de pulverización, accesorios de irrigación y componentes de bomba."
+      },
+      "railways": {
+        "name": "Ferroviario",
+        "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas."
+      },
+      "defence": {
+        "name": "Defensa",
+        "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas."
+      },
+      "aerospace": {
+        "name": "Aeroespacial",
+        "desc": "Componentes de alta fiabilidad fabricados según especificaciones estrictas."
+      }
     }
   },
   "HomeStatistics": {
@@ -240,9 +270,18 @@
       "desc": "Entregar componentes de latón sin defectos a tiempo, siempre — mediante inversión continua en maquinaria y metrología, control riguroso de procesos, asociaciones honestas con nuestros clientes y el desarrollo incesante de nuestro personal."
     },
     "values": {
-      "quality": { "title": "Calidad sin compromiso", "desc": "Cada lote pasa inspección dimensional, de roscas y de acabado antes de salir de nuestra instalación." },
-      "partnership": { "title": "Mentalidad de asociación", "desc": "Actuamos como una extensión de tu cadena de suministro — precios transparentes, plazos honestos, comunicación proactiva." },
-      "investment": { "title": "Inversión continua", "desc": "Los beneficios se reinvierten en máquinas, metrología y personas, para que nuestra capacidad crezca con tus requisitos." }
+      "quality": {
+        "title": "Calidad sin compromiso",
+        "desc": "Cada lote pasa inspección dimensional, de roscas y de acabado antes de salir de nuestra instalación."
+      },
+      "partnership": {
+        "title": "Mentalidad de asociación",
+        "desc": "Actuamos como una extensión de tu cadena de suministro — precios transparentes, plazos honestos, comunicación proactiva."
+      },
+      "investment": {
+        "title": "Inversión continua",
+        "desc": "Los beneficios se reinvierten en máquinas, metrología y personas, para que nuestra capacidad crezca con tus requisitos."
+      }
     },
     "certificates": {
       "eyebrow": "Certificaciones y conformidad",
