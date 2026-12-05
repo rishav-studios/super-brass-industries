@@ -3,10 +3,10 @@
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
+import ImageReveal from "@/components/shared/ImageReveal";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { icons } from "@super/ui";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 const AboutVisionMission = () => {
     const t = useTranslations("About");
@@ -18,7 +18,7 @@ const AboutVisionMission = () => {
                 <Fade>
                     <div className="max-w-2xl">
                         <EyeBrow>Purpose &amp; Direction</EyeBrow>
-                        <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1a2845] leading-[1.12]">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-primary leading-[1.12]">
                             Driven by precision. Built for global manufacturing.
                         </h2>
                     </div>
@@ -53,7 +53,7 @@ const AboutVisionMission = () => {
                         </div>
 
                         <div className="lg:col-span-7 relative min-h-70 sm:min-h-90 lg:min-h-105 bg-slate-900 overflow-hidden group">
-                            <Image
+                            <ImageReveal
                                 src="/about/vision-brass.jpg"
                                 alt={t("vision.title")}
                                 fill
@@ -68,7 +68,7 @@ const AboutVisionMission = () => {
                 <Fade delay={0.1}>
                     <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm">
                         <div className="lg:col-span-7 order-2 lg:order-1 relative min-h-70 sm:min-h-90 lg:min-h-105 bg-slate-100 overflow-hidden group">
-                            <Image
+                            <ImageReveal
                                 src="/about/mission-cnc.jpg"
                                 alt={t("mission.title")}
                                 fill

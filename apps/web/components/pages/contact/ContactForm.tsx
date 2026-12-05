@@ -1,33 +1,41 @@
 "use client";
 
-import { useState, useRef, ChangeEvent, DragEvent } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "motion/react";
-import { toast } from "@super/ui/components/shadcn/sonner";
 import {
-    contactFormSchema,
     ContactFormData,
+    contactFormSchema,
     POPULAR_SUBJECTS,
-    MAX_FILE_SIZE,
 } from "@/lib/schemas/contact.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@super/ui/components/shadcn/button";
 import {
-    User,
-    Mail,
-    Phone,
-    Building2,
-    FileText,
-    UploadCloud,
-    Paperclip,
-    X,
-    CheckCircle2,
-    Loader2,
-    ArrowRight,
+    Field,
+    FieldError,
+    FieldGroup,
+    FieldLabel,
+} from "@super/ui/components/shadcn/field";
+import { Input } from "@super/ui/components/shadcn/input";
+import { toast } from "@super/ui/components/shadcn/sonner";
+import { Textarea } from "@super/ui/components/shadcn/textarea";
+import {
     AlertCircle,
-    Copy,
+    ArrowRight,
+    Building2,
     Check,
+    CheckCircle2,
+    Copy,
+    FileText,
+    Loader2,
+    Mail,
+    Paperclip,
+    Phone,
+    UploadCloud,
+    User,
+    X,
 } from "lucide-react";
+import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
+import { DragEvent, useRef, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 export default function ContactForm() {
     const t = useTranslations("Contact");
@@ -35,17 +43,13 @@ export default function ContactForm() {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [submittedRef, setSubmittedRef] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState(false);
-    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [copied, setCopied] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const {
-        register,
+        control,
         handleSubmit,
-        setValue,
-        watch,
         reset,
-        formState: { errors },
     } = useForm<ContactFormData>({
         resolver: zodResolver(contactFormSchema),
         defaultValues: {
@@ -59,49 +63,6 @@ export default function ContactForm() {
         },
         mode: "onTouched",
     });
-
-    const currentSubject = watch("subject");
-
-    // Handle file changes from input
-    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0] || null;
-        if (file) {
-            setSelectedFile(file);
-            setValue("attachment", file, { shouldValidate: true });
-        }
-    };
-
-    // Handle drag events
-    const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setIsDragging(true);
-    };
-
-    const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setIsDragging(false);
-    };
-
-    const handleDrop = (e: DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setIsDragging(false);
-        const file = e.dataTransfer.files?.[0] || null;
-        if (file) {
-            setSelectedFile(file);
-            setValue("attachment", file, { shouldValidate: true });
-        }
-    };
-
-    const removeFile = () => {
-        setSelectedFile(null);
-        setValue("attachment", null, { shouldValidate: true });
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-    };
 
     const formatFileSize = (bytes: number): string => {
         if (bytes < 1024) return `${bytes} B`;
@@ -150,7 +111,9 @@ export default function ContactForm() {
 
     const handleReset = () => {
         reset();
-        setSelectedFile(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = "";
+        }
         setIsSubmitted(false);
         setSubmittedRef(null);
     };
@@ -188,7 +151,7 @@ export default function ContactForm() {
 
                     {/* Reference ID card */}
                     {submittedRef && (
-                        <div className="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6">
+                        <div className="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 px-4 py-3 mb-6">
                             <div className="text-left">
                                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
                                     RFQ Reference ID
@@ -197,43 +160,45 @@ export default function ContactForm() {
                                     {submittedRef}
                                 </span>
                             </div>
-                            <button
+                            <Button
                                 type="button"
+                                variant="outline"
+                                size="sm"
                                 onClick={copyReferenceId}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                                className="text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border-slate-200 cursor-pointer"
                             >
                                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                                 {copied ? "Copied" : "Copy"}
-                            </button>
+                            </Button>
                         </div>
                     )}
 
-                    <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 mb-8 text-left">
+                    <div className="bg-amber-500/10 border border-amber-500/20 p-4 mb-8 text-left">
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <strong className="text-amber-900 block mb-1">What happens next?</strong>
                             {t("form.successFollowup")}
                         </p>
                     </div>
 
-                    <button
+                    <Button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary/90 rounded-xl transition-all shadow-md cursor-pointer"
+                        className="h-auto px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary/90 rounded-md shadow-md cursor-pointer"
                     >
                         {t("form.sendAnother")}
-                    </button>
+                    </Button>
                 </div>
             </motion.div>
         );
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-xl shadow-slate-100/60 relative">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-6 sm:p-10 shadow-xl shadow-slate-100/60 relative">
             {/* Header */}
             <div className="mb-8 border-b border-slate-100 pb-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-700 border border-amber-500/20 mb-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                    RFQ & Engineering Desk
+                    RFQ &amp; Engineering Desk
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-primary tracking-tight">
                     {t("form.title")}
@@ -243,338 +208,418 @@ export default function ContactForm() {
                 </p>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                {/* Row 1: Name & Business Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {/* Name Field */}
-                    <div>
-                        <label
-                            htmlFor="name"
-                            className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5"
-                        >
-                            {t("form.nameLabel")} <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <User className="w-4 h-4" />
-                            </div>
-                            <input
-                                id="name"
-                                type="text"
-                                placeholder={t("form.namePlaceholder")}
-                                {...register("name")}
-                                className={`w-full pl-10 pr-3.5 py-2.5 text-sm sm:text-base rounded-xl border bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                                    errors.name
-                                        ? "border-rose-400 focus:ring-rose-200 focus:border-rose-500"
-                                        : "border-slate-200 focus:border-primary focus:ring-primary/10"
-                                }`}
-                            />
-                        </div>
-                        {errors.name && (
-                            <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                {errors.name.message}
-                            </p>
-                        )}
-                    </div>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <FieldGroup className="gap-6">
+                    {/* Row 1: Name & Business Email */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {/* Name Field */}
+                        <Controller
+                            name="name"
+                            control={control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                    <FieldLabel
+                                        htmlFor="name"
+                                        className="text-xs sm:text-sm font-semibold text-slate-700"
+                                    >
+                                        {t("form.nameLabel")} <span className="text-rose-500">*</span>
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <User className="w-4 h-4" />
+                                        </div>
+                                        <Input
+                                            {...field}
+                                            id="name"
+                                            type="text"
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder={t("form.namePlaceholder")}
+                                            className="h-11 pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
+                                        />
+                                    </div>
+                                    {fieldState.invalid && fieldState.error?.message && (
+                                        <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{fieldState.error.message}</span>
+                                        </FieldError>
+                                    )}
+                                </Field>
+                            )}
+                        />
 
-                    {/* Email Field */}
-                    <div>
-                        <label
-                            htmlFor="email"
-                            className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5"
-                        >
-                            {t("form.emailLabel")} <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <Mail className="w-4 h-4" />
-                            </div>
-                            <input
-                                id="email"
-                                type="email"
-                                placeholder={t("form.emailPlaceholder")}
-                                {...register("email")}
-                                className={`w-full pl-10 pr-3.5 py-2.5 text-sm sm:text-base rounded-xl border bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                                    errors.email
-                                        ? "border-rose-400 focus:ring-rose-200 focus:border-rose-500"
-                                        : "border-slate-200 focus:border-primary focus:ring-primary/10"
-                                }`}
-                            />
-                        </div>
-                        {errors.email && (
-                            <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                {errors.email.message}
-                            </p>
-                        )}
-                    </div>
-                </div>
-
-                {/* Row 2: Contact & Company Name */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {/* Contact Number Field */}
-                    <div>
-                        <label
-                            htmlFor="contact"
-                            className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5"
-                        >
-                            {t("form.contactLabel")} <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <Phone className="w-4 h-4" />
-                            </div>
-                            <input
-                                id="contact"
-                                type="tel"
-                                placeholder={t("form.contactPlaceholder")}
-                                {...register("contact")}
-                                className={`w-full pl-10 pr-3.5 py-2.5 text-sm sm:text-base rounded-xl border bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                                    errors.contact
-                                        ? "border-rose-400 focus:ring-rose-200 focus:border-rose-500"
-                                        : "border-slate-200 focus:border-primary focus:ring-primary/10"
-                                }`}
-                            />
-                        </div>
-                        {errors.contact && (
-                            <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                {errors.contact.message}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Company Name Field (Optional) */}
-                    <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                            <label
-                                htmlFor="company_name"
-                                className="block text-xs sm:text-sm font-semibold text-slate-700"
-                            >
-                                {t("form.companyLabel")}
-                            </label>
-                            <span className="text-[11px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
-                                {t("form.optionalBadge")}
-                            </span>
-                        </div>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <Building2 className="w-4 h-4" />
-                            </div>
-                            <input
-                                id="company_name"
-                                type="text"
-                                placeholder={t("form.companyPlaceholder")}
-                                {...register("company_name")}
-                                className="w-full pl-10 pr-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all"
-                            />
-                        </div>
-                    </div>
-                </div>
-
-                {/* Subject Field & Quick Pills */}
-                <div>
-                    <label
-                        htmlFor="subject"
-                        className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5"
-                    >
-                        {t("form.subjectLabel")} <span className="text-rose-500">*</span>
-                    </label>
-                    <div className="relative mb-2.5">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <FileText className="w-4 h-4" />
-                        </div>
-                        <input
-                            id="subject"
-                            type="text"
-                            placeholder={t("form.subjectPlaceholder")}
-                            {...register("subject")}
-                            className={`w-full pl-10 pr-3.5 py-2.5 text-sm sm:text-base rounded-xl border bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                                errors.subject
-                                    ? "border-rose-400 focus:ring-rose-200 focus:border-rose-500"
-                                    : "border-slate-200 focus:border-primary focus:ring-primary/10"
-                            }`}
+                        {/* Email Field */}
+                        <Controller
+                            name="email"
+                            control={control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                    <FieldLabel
+                                        htmlFor="email"
+                                        className="text-xs sm:text-sm font-semibold text-slate-700"
+                                    >
+                                        {t("form.emailLabel")} <span className="text-rose-500">*</span>
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <Mail className="w-4 h-4" />
+                                        </div>
+                                        <Input
+                                            {...field}
+                                            id="email"
+                                            type="email"
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder={t("form.emailPlaceholder")}
+                                            className="h-11 pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
+                                        />
+                                    </div>
+                                    {fieldState.invalid && fieldState.error?.message && (
+                                        <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{fieldState.error.message}</span>
+                                        </FieldError>
+                                    )}
+                                </Field>
+                            )}
                         />
                     </div>
 
-                    {/* Quick Topics */}
-                    <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-medium text-slate-400 mr-1">
-                            {t("form.quickSubjectsLabel")}
-                        </span>
-                        {POPULAR_SUBJECTS.map((subj) => (
-                            <button
-                                key={subj}
-                                type="button"
-                                onClick={() => setValue("subject", subj, { shouldValidate: true })}
-                                className={`text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
-                                    currentSubject === subj
-                                        ? "bg-primary text-white border-primary shadow-xs"
-                                        : "bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200/80"
-                                }`}
-                            >
-                                {subj}
-                            </button>
-                        ))}
+                    {/* Row 2: Contact & Company Name */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {/* Contact Number Field */}
+                        <Controller
+                            name="contact"
+                            control={control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                    <FieldLabel
+                                        htmlFor="contact"
+                                        className="text-xs sm:text-sm font-semibold text-slate-700"
+                                    >
+                                        {t("form.contactLabel")} <span className="text-rose-500">*</span>
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <Phone className="w-4 h-4" />
+                                        </div>
+                                        <Input
+                                            {...field}
+                                            id="contact"
+                                            type="tel"
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder={t("form.contactPlaceholder")}
+                                            className="h-11 pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
+                                        />
+                                    </div>
+                                    {fieldState.invalid && fieldState.error?.message && (
+                                        <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{fieldState.error.message}</span>
+                                        </FieldError>
+                                    )}
+                                </Field>
+                            )}
+                        />
+
+                        {/* Company Name Field (Optional) */}
+                        <Controller
+                            name="company_name"
+                            control={control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                    <div className="flex items-center justify-between">
+                                        <FieldLabel
+                                            htmlFor="company_name"
+                                            className="text-xs sm:text-sm font-semibold text-slate-700"
+                                        >
+                                            {t("form.companyLabel")}
+                                        </FieldLabel>
+                                        <span className="text-[11px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                                            {t("form.optionalBadge")}
+                                        </span>
+                                    </div>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <Building2 className="w-4 h-4" />
+                                        </div>
+                                        <Input
+                                            {...field}
+                                            value={field.value ?? ""}
+                                            id="company_name"
+                                            type="text"
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder={t("form.companyPlaceholder")}
+                                            className="h-11 pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
+                                        />
+                                    </div>
+                                </Field>
+                            )}
+                        />
                     </div>
 
-                    {errors.subject && (
-                        <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                            {errors.subject.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Message Field */}
-                <div>
-                    <label
-                        htmlFor="message"
-                        className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5"
-                    >
-                        {t("form.messageLabel")} <span className="text-rose-500">*</span>
-                    </label>
-                    <textarea
-                        id="message"
-                        rows={5}
-                        placeholder={t("form.messagePlaceholder")}
-                        {...register("message")}
-                        className={`w-full p-3.5 text-sm sm:text-base rounded-xl border bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 transition-all resize-y ${
-                            errors.message
-                                ? "border-rose-400 focus:ring-rose-200 focus:border-rose-500"
-                                : "border-slate-200 focus:border-primary focus:ring-primary/10"
-                        }`}
-                    />
-                    {errors.message && (
-                        <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                            {errors.message.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Attachment Dropzone Field */}
-                <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                        <label className="block text-xs sm:text-sm font-semibold text-slate-700">
-                            {t("form.attachmentLabel")}
-                        </label>
-                        <span className="text-[11px] font-medium text-slate-400">
-                            Max 15MB
-                        </span>
-                    </div>
-
-                    {/* Hidden file input */}
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        onChange={handleFileChange}
-                        className="hidden"
-                        accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.dwg,.dxf,.step,.stp,.iges,.igs,.zip,.rar,.7z,.doc,.docx"
-                    />
-
-                    {/* Active Selected File State */}
-                    {selectedFile ? (
-                        <motion.div
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="flex items-center justify-between p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl"
-                        >
-                            <div className="flex items-center gap-3 min-w-0">
-                                <div className="p-2 bg-amber-500 text-white rounded-lg shrink-0">
-                                    <Paperclip className="w-4 h-4" />
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
-                                        {selectedFile.name}
-                                    </p>
-                                    <p className="text-[11px] text-slate-500">
-                                        {formatFileSize(selectedFile.size)} • Ready to upload
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => fileInputRef.current?.click()}
-                                    className="text-xs text-slate-600 hover:text-primary font-medium px-2 py-1 hover:bg-white rounded transition-colors cursor-pointer"
+                    {/* Subject Field & Quick Pills */}
+                    <Controller
+                        name="subject"
+                        control={control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                <FieldLabel
+                                    htmlFor="subject"
+                                    className="text-xs sm:text-sm font-semibold text-slate-700"
                                 >
-                                    Change
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={removeFile}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
-                                    title={t("form.removeFile")}
+                                    {t("form.subjectLabel")} <span className="text-rose-500">*</span>
+                                </FieldLabel>
+                                <div className="relative mb-1">
+                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                        <FileText className="w-4 h-4" />
+                                    </div>
+                                    <Input
+                                        {...field}
+                                        id="subject"
+                                        type="text"
+                                        aria-invalid={fieldState.invalid}
+                                        placeholder={t("form.subjectPlaceholder")}
+                                        className="h-11 pl-10 pr-3.5 py-2.5 text-sm sm:text-base"
+                                    />
+                                </div>
+
+                                {/* Quick Topics */}
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className="text-[11px] font-medium text-slate-400 mr-1">
+                                        {t("form.quickSubjectsLabel")}
+                                    </span>
+                                    {POPULAR_SUBJECTS.map((subj) => {
+                                        const isSelected = field.value === subj;
+                                        return (
+                                            <Button
+                                                key={subj}
+                                                type="button"
+                                                variant={isSelected ? "default" : "outline"}
+                                                size="xs"
+                                                onClick={() => field.onChange(subj)}
+                                                className={`h-auto text-xs px-2.5 py-1 rounded-lg font-normal transition-all cursor-pointer ${isSelected
+                                                    ? "bg-primary text-white border-primary shadow-xs hover:bg-primary/90"
+                                                    : "bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200/80"
+                                                    }`}
+                                            >
+                                                {subj}
+                                            </Button>
+                                        );
+                                    })}
+                                </div>
+
+                                {fieldState.invalid && fieldState.error?.message && (
+                                    <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldState.error.message}</span>
+                                    </FieldError>
+                                )}
+                            </Field>
+                        )}
+                    />
+
+                    {/* Message Field */}
+                    <Controller
+                        name="message"
+                        control={control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                <FieldLabel
+                                    htmlFor="message"
+                                    className="text-xs sm:text-sm font-semibold text-slate-700"
                                 >
-                                    <X className="w-4 h-4" />
-                                </button>
-                            </div>
-                        </motion.div>
-                    ) : (
-                        /* Drag and drop box */
-                        <div
-                            onDragOver={handleDragOver}
-                            onDragLeave={handleDragLeave}
-                            onDrop={handleDrop}
-                            onClick={() => fileInputRef.current?.click()}
-                            className={`border-2 border-dashed rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-all ${
-                                isDragging
-                                    ? "border-amber-500 bg-amber-50/50 scale-[1.01]"
-                                    : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50 bg-slate-50/30"
-                            }`}
-                        >
-                            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-500 group-hover:scale-110 transition-transform">
-                                <UploadCloud className="w-6 h-6 text-primary" />
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-700 font-medium">
-                                <span className="text-primary font-semibold underline decoration-primary/40 underline-offset-4">
-                                    {t("form.dropzoneBrowse")}
-                                </span>{" "}
-                                or drag and drop files here
-                            </p>
-                            <p className="text-[11px] sm:text-xs text-slate-400 mt-1.5 max-w-md mx-auto">
-                                {t("form.attachmentHint")}
-                            </p>
-                        </div>
-                    )}
+                                    {t("form.messageLabel")} <span className="text-rose-500">*</span>
+                                </FieldLabel>
+                                <Textarea
+                                    {...field}
+                                    id="message"
+                                    rows={5}
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder={t("form.messagePlaceholder")}
+                                    className="min-h-32 p-3.5 text-sm sm:text-base  border-slate-200 bg-slate-50/50 text-slate-800 placeholder:text-slate-400 focus-visible:bg-white focus-visible:border-primary focus-visible:ring-primary/10 resize-y"
+                                />
+                                {fieldState.invalid && fieldState.error?.message && (
+                                    <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldState.error.message}</span>
+                                    </FieldError>
+                                )}
+                            </Field>
+                        )}
+                    />
 
-                    {errors.attachment && (
-                        <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                            {errors.attachment.message as string}
-                        </p>
-                    )}
-                </div>
+                    {/* Attachment Dropzone Field */}
+                    <Controller
+                        name="attachment"
+                        control={control}
+                        render={({ field, fieldState }) => {
+                            const activeFile = field.value instanceof File ? field.value : null;
 
-                {/* Submit Action */}
-                <div className="pt-3">
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className={`w-full py-4 px-6 rounded-xl font-heading font-semibold text-base text-white transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer ${
-                            isSubmitting
+                            const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setIsDragging(true);
+                            };
+
+                            const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setIsDragging(false);
+                            };
+
+                            const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setIsDragging(false);
+                                const droppedFile = e.dataTransfer.files?.[0] || null;
+                                if (droppedFile) {
+                                    field.onChange(droppedFile);
+                                }
+                            };
+
+                            const removeFile = () => {
+                                field.onChange(null);
+                                if (fileInputRef.current) {
+                                    fileInputRef.current.value = "";
+                                }
+                            };
+
+                            return (
+                                <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                                    <div className="flex items-center justify-between">
+                                        <FieldLabel
+                                            htmlFor="attachment"
+                                            className="text-xs sm:text-sm font-semibold text-slate-700"
+                                        >
+                                            {t("form.attachmentLabel")}
+                                        </FieldLabel>
+                                        <span className="text-[11px] font-medium text-slate-400">
+                                            Max 15MB
+                                        </span>
+                                    </div>
+
+                                    {/* Hidden file input */}
+                                    <Input
+                                        ref={fileInputRef}
+                                        id="attachment"
+                                        type="file"
+                                        onChange={(e) => {
+                                            const chosenFile = e.target.files?.[0] || null;
+                                            if (chosenFile) {
+                                                field.onChange(chosenFile);
+                                            }
+                                        }}
+                                        onBlur={field.onBlur}
+                                        className="hidden"
+                                        accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.dwg,.dxf,.step,.stp,.iges,.igs,.zip,.rar,.7z,.doc,.docx"
+                                    />
+
+                                    {/* Active Selected File State */}
+                                    {activeFile ? (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 5 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            className="flex items-center justify-between p-3.5 bg-blue-300/10 border border-primary/30 rounded-md"
+                                        >
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                <div className="p-2 bg-primary text-white rounded-lg shrink-0">
+                                                    <Paperclip className="w-4 h-4" />
+                                                </div>
+                                                <div className="min-w-0">
+                                                    <p className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
+                                                        {activeFile.name}
+                                                    </p>
+                                                    <p className="text-[11px] text-slate-500">
+                                                        {formatFileSize(activeFile.size)} • Ready to upload
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="xs"
+                                                    onClick={() => fileInputRef.current?.click()}
+                                                    className="text-xs text-slate-600 hover:text-primary font-medium px-2 py-1 hover:bg-white rounded cursor-pointer"
+                                                >
+                                                    Change
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon-xs"
+                                                    onClick={removeFile}
+                                                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 cursor-pointer"
+                                                    title={t("form.removeFile")}
+                                                >
+                                                    <X className="w-4 h-4" />
+                                                </Button>
+                                            </div>
+                                        </motion.div>
+                                    ) : (
+                                        /* Drag and drop box */
+                                        <div
+                                            onDragOver={handleDragOver}
+                                            onDragLeave={handleDragLeave}
+                                            onDrop={handleDrop}
+                                            onClick={() => fileInputRef.current?.click()}
+                                            className={`border-2 border-dashed rounded-md p-6 sm:p-8 text-center cursor-pointer transition-all ${isDragging
+                                                ? "border-amber-500 bg-amber-50/50 scale-[1.01]"
+                                                : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50 bg-slate-50/30"
+                                                }`}
+                                        >
+                                            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-500 group-hover:scale-110 transition-transform">
+                                                <UploadCloud className="w-6 h-6 text-primary" />
+                                            </div>
+                                            <p className="text-xs sm:text-sm text-slate-700 font-medium">
+                                                <span className="text-primary font-semibold underline decoration-primary/40 underline-offset-4">
+                                                    {t("form.dropzoneBrowse")}
+                                                </span>{" "}
+                                                or drag and drop files here
+                                            </p>
+                                            <p className="text-[11px] sm:text-xs text-slate-400 mt-1.5 max-w-md mx-auto">
+                                                {t("form.attachmentHint")}
+                                            </p>
+                                        </div>
+                                    )}
+
+                                    {fieldState.invalid && fieldState.error?.message && (
+                                        <FieldError className="text-xs text-rose-500 flex items-center gap-1">
+                                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                            <span>{String(fieldState.error.message)}</span>
+                                        </FieldError>
+                                    )}
+                                </Field>
+                            );
+                        }}
+                    />
+
+                    {/* Submit Action */}
+                    <div className="pt-3">
+                        <Button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className={`w-full h-auto py-4 px-6 rounded-md font-heading font-semibold text-base text-white transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer ${isSubmitting
                                 ? "bg-primary/70 cursor-not-allowed"
                                 : "bg-primary hover:bg-primary/95 shadow-primary/20 hover:shadow-primary/30 active:scale-[0.99]"
-                        }`}
-                    >
-                        {isSubmitting ? (
-                            <>
-                                <Loader2 className="w-5 h-5 animate-spin" />
-                                <span>{t("form.submittingButton")}</span>
-                            </>
-                        ) : (
-                            <>
-                                <span>{t("form.submitButton")}</span>
-                                <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-                            </>
-                        )}
-                    </button>
-                    <p className="text-[11px] text-slate-400 text-center mt-3">
-                        🔒 Super Brass Industries guarantees non-disclosure and intellectual property protection for all uploaded drawings.
-                    </p>
-                </div>
+                                }`}
+                        >
+                            {isSubmitting ? (
+                                <>
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                    <span>{t("form.submittingButton")}</span>
+                                </>
+                            ) : (
+                                <>
+                                    <span>{t("form.submitButton")}</span>
+                                    <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+                                </>
+                            )}
+                        </Button>
+                        <p className="text-[11px] text-slate-400 text-center mt-3">
+                            🔒 Super Brass Industries guarantees non-disclosure and intellectual property protection for all uploaded drawings.
+                        </p>
+                    </div>
+                </FieldGroup>
             </form>
         </div>
     );

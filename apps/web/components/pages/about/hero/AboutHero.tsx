@@ -1,17 +1,24 @@
 "use client";
 
+import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { Easing } from "motion";
-import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const EASE: Easing = [0.25, 0.1, 0.25, 0.95];
 
 const AboutHero = () => {
     const t = useTranslations('About');
+    const [isScaled, setIsScaled] = useState(false);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setIsScaled(true), 800);
+        return () => clearTimeout(timer);
+    }, []);
 
     return (
         <Section className="p-0! overflow-hidden relative min-h-max">
@@ -27,24 +34,26 @@ const AboutHero = () => {
 
 
             <Container className="relative pt-40 pb-24 lg:pt-48 lg:pb-32">
-                <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-                    <EyeBrow light>{t('hero.eyebrow')}</EyeBrow>
-                    <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05] max-w-3xl mt-6">
+                <Fade>
+                    <EyeBrow light className="mb-5">{t('hero.eyebrow')}</EyeBrow>
+                </Fade>
+                <Fade delay={0.2}>
+                    <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05] max-w-3xl">
                         <span className="block overflow-hidden pb-2">
-                            <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}>
-                                {t('hero.titleStart')}<span className="relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto">{t('hero.titleHighlight')}</span>
-                            </motion.span>
+                            {t('hero.titleStart')}<span className={`relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto before:origin-left before:animate-[drawLine_0.8s_ease-out_0.5s_both]`}>{t('hero.titleHighlight')}</span>
                         </span>
                     </h1>
-                    <p className="mt-6 text-lg text-slate-300 leading-relaxed max-w-2xl">
+                </Fade>
+                <Fade delay={0.4}>
+
+                    <p className="mt-6 sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
                         {t('hero.subtitle')}
                     </p>
-                </motion.div>
+                </Fade>
             </Container>
 
             {/* Bottom stat strip */}
-            <motion.div
-                initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }}
+            <Fade delay={0.6}
                 className="relative border-t border-white/10 bg-primary/70 backdrop-blur"
             >
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3">
@@ -59,7 +68,7 @@ const AboutHero = () => {
                         </div>
                     ))}
                 </div>
-            </motion.div>
+            </Fade>
         </Section>
     );
 };

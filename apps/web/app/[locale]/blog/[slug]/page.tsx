@@ -1,8 +1,14 @@
 import Container from "@/components/layout/Container";
 import HomeCTA from "@/components/pages/home/cta/HomeCTA";
+import JsonLd from "@/components/shared/JsonLd";
 import { BLOG_POSTS, getBlogBySlug } from "@/constants/blogs";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import {
+    buildArticleSchema,
+    buildBreadcrumbSchema,
+    createPageMetadata,
+} from "@/lib/seo";
 import { ArrowLeft, ArrowRight, Clock, User } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -29,28 +35,41 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
-    const { slug } = await params;
+    const { locale, slug } = await params;
     const post = getBlogBySlug(slug);
 
     if (!post) {
         return {
-            title: "Article Not Found | Super Brass Industries",
+            title: "Article Not Found",
         };
     }
 
-    return {
-        title: `${post.title} | Super Brass Industries`,
+    const parsedDate = new Date(post.date);
+    const publishedTime = Number.isNaN(parsedDate.getTime())
+        ? undefined
+        : parsedDate.toISOString();
+
+    return createPageMetadata({
+        locale,
+        path: `/blog/${post.slug}`,
+        title: post.title,
         description: post.excerpt,
-        openGraph: {
-            title: post.title,
-            description: post.excerpt,
-            images: [{ url: post.image, alt: post.title }],
-        },
-    };
+        keywords: [
+            post.category,
+            "Super Brass Industries",
+            "brass manufacturing",
+            "precision CNC turning",
+        ],
+        image: post.image,
+        imageAlt: post.title,
+        type: "article",
+        publishedTime,
+        authors: [post.author.name],
+    });
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-    const { slug } = await params;
+    const { locale, slug } = await params;
     const post = getBlogBySlug(slug);
 
     if (!post) {
@@ -58,9 +77,21 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     }
 
     const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+    const schemas = [
+        buildArticleSchema(post, locale),
+        buildBreadcrumbSchema(
+            [
+                { name: "Home", path: "/" },
+                { name: "Blog", path: "/blog" },
+                { name: post.title, path: `/blog/${post.slug}` },
+            ],
+            locale
+        ),
+    ];
 
     return (
         <main className="min-h-screen bg-[#f6f6f6]">
+            <JsonLd data={schemas} />
             {/* Article Header */}
             <section className="relative bg-[#1a2845] text-white pt-28 pb-12 lg:pt-36 lg:pb-16 border-b border-white/10">
                 <Container>

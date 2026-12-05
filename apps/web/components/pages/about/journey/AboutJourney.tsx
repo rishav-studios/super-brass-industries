@@ -108,8 +108,9 @@ const DesktopJourney = ({
     return (
         <Section
             ref={targetRef}
-            className="relative h-[520vh] bg-[#f8f7f4] hidden lg:block"
+            className="relative h-[520vh] bg-white hidden lg:block"
         >
+            <BackgroundNoise className="z-0" />
             <Container className="sticky top-0 h-screen overflow-hidden">
 
                 {/* ── 1. Split-year watermark ── */}
@@ -137,12 +138,14 @@ const DesktopJourney = ({
                 </div>
 
                 {/* ── 2. Header ── */}
-                <div className=" top-10 left-0 right-0 flex flex-col items-center z-10 px-8">
-                    <EyeBrow>{t("journey.eyebrow")}</EyeBrow>
-                    <h2 className="mt-4 text-4xl xl:text-5xl font-semibold tracking-tight text-foreground text-center leading-[1.12] max-w-3xl">
-                        {t("journey.heading")}
-                    </h2>
-                </div>
+                <Fade>
+                    <div className="flex flex-col w-max mx-auto items-center">
+                        <EyeBrow>{t("journey.eyebrow")}</EyeBrow>
+                        <h2 className="text-4xl xl:text-5xl font-heading font-semibold tracking-tight text-foreground text-center leading-[1.12] max-w-3xl">
+                            {t("journey.heading")}
+                        </h2>
+                    </div>
+                </Fade>
 
                 {/* ── 3. Rail + zig-zag nodes ──
                     Container sits at top-1/2 (the rail line). Every child is

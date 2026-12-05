@@ -78,3 +78,17 @@
     background-size: 24px 24px;
   }
 }
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+img {
+  pointer-events: none;
+}

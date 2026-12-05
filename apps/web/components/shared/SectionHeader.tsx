@@ -22,9 +22,9 @@ type EyeBrowProps = {
 export const EyeBrow = ({ children, className, light }: EyeBrowProps) => {
     return (
 
-        <div className={cn("inline-flex items-center rounded-sm gap-2 px-4 py-2 mb-5", className, light ? "bg-white/5 border border-white/25" : "bg-black/5 border border-black/25")}>
+        <div className={cn("inline-flex items-center rounded-sm gap-2 px-4 py-2 mb-3", className, light ? "bg-white/5 border border-white/25" : "bg-black/5 border border-black/25")}>
             <span className={cn("h-2 w-2  animate-pulse", light ? "bg-white" : "bg-primary")} />
-            <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", light ? "text-white" : "text-black")}>
+            <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]-", light ? "text-white" : "text-black")}>
                 {children}
             </span>
         </div>

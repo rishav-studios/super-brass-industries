@@ -162,7 +162,7 @@ const MobileNavigation = ({
                                 Contact
                             </TransitionLink>
                             <TransitionLink
-                                href="/quote"
+                                href="/contact"
                                 onClick={() => setIsOpen(false)}
                                 className="w-full text-center text-base font-semibold text-white bg-primary rounded-full py-4 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-[0.98]"
                             >
@@ -237,7 +237,7 @@ const Navbar = ({ facilityCategories = [] }: NavbarProps) => {
                         </div>
                         <div className="flex ml-auto gap-3 items-center">
                             <LanguageSwitcher languages={LANGUAGES} />
-                            <CustomLink href="/quote" variant="custom" className={cn(buttonBaseClasses, "pr-2")} style={{ backgroundColor: linkColor, color: linkTextColor }}>
+                            <CustomLink href="/contact" variant="custom" className={cn(buttonBaseClasses, "pr-2")} style={{ backgroundColor: linkColor, color: linkTextColor }}>
                                 {t('requestQuote')}
                                 <Arrow variant="primary" style={{ backgroundColor: arrowColor, color: linkColor }} />
                             </CustomLink>

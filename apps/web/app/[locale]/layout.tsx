@@ -4,6 +4,14 @@ import Navbar from "@/components/layout/Navbar";
 import LenisProvider from "@/components/providers/LenisProvider";
 import { PageTransitionProvider } from "@/components/providers/PageTransitionProvider";
 import FloatingActions from "@/components/shared/FloatingActions";
+import JsonLd from "@/components/shared/JsonLd";
+import {
+    buildOrganizationSchema,
+    buildWebSiteSchema,
+    DEFAULT_OG_IMAGE,
+    SITE_NAME,
+    SITE_URL,
+} from "@/lib/seo";
 import { routing } from "@/i18n/routing";
 import { Toaster } from "@super/ui/components/shadcn/sonner";
 import { TooltipProvider } from "@super/ui/components/shadcn/tooltip";
@@ -15,8 +23,65 @@ import { notFound } from "next/navigation";
 // CSS and Font moved to root app/layout.tsx
 
 export const metadata: Metadata = {
-    title: "super brass industries",
-    description: "Precision Brass Components Manufacturer. Custom CNC Turning, Machining, Threading, and Export Packing with Zero Defect Quality and 24-Hour Quotation Turnaround.",
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: `${SITE_NAME} | Precision Brass Components Manufacturer & Exporter`,
+        template: `%s | ${SITE_NAME}`,
+    },
+    description:
+        "ISO 9001:2015 certified OEM manufacturer of precision CNC turned brass components in Jamnagar, India. Custom inserts, terminals, screws, auto & gas parts with ±0.005 mm tolerance and 24-hour RFQ turnaround.",
+    keywords: [
+        "Super Brass Industries",
+        "precision brass components",
+        "brass manufacturer Jamnagar",
+        "CNC turned brass parts",
+        "brass inserts",
+        "brass electrical terminals",
+        "brass auto parts",
+        "OEM brass components India",
+        "CW614N brass machining",
+        "RoHS lead-free brass parts",
+    ],
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    applicationName: SITE_NAME,
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+        },
+    },
+    icons: {
+        icon: "/favicon.ico",
+    },
+    openGraph: {
+        type: "website",
+        siteName: SITE_NAME,
+        title: `${SITE_NAME} | Precision Brass Components Manufacturer`,
+        description:
+            "Precision CNC turned brass components engineered for global OEMs across 18+ countries. ISO 9001:2015 certified facility in Jamnagar, India.",
+        images: [
+            {
+                url: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+                width: 1200,
+                height: 630,
+                alt: `${SITE_NAME} Precision Brass Components`,
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: `${SITE_NAME} | Precision Brass Components Manufacturer`,
+        description:
+            "Precision CNC turned brass components engineered for global OEMs across 18+ countries.",
+        images: [`${SITE_URL}${DEFAULT_OG_IMAGE}`],
+    },
 };
 
 export default async function LocaleLayout({
@@ -38,6 +103,7 @@ export default async function LocaleLayout({
 
     return (
         <NextIntlClientProvider messages={messages}>
+            <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
             <TooltipProvider>
                 <ViewTransitions>
                     <PageTransitionProvider>

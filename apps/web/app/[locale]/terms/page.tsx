@@ -1,11 +1,32 @@
 import LegalDocumentLayout, { LegalSectionItem } from "@/components/pages/legal/LegalDocumentLayout";
+import JsonLd from "@/components/shared/JsonLd";
+import {
+    buildBreadcrumbSchema,
+    buildWebPageSchema,
+    createPageMetadata,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-    title: "Terms of Service | Super Brass Industries",
-    description:
-        "Commercial Terms of Service governing RFQ quotations, custom CAD drawings, tooling, quality inspection, and global OEM component supply by Super Brass Industries.",
-};
+interface TermsPageProps {
+    params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: TermsPageProps): Promise<Metadata> {
+    const { locale } = await params;
+
+    return createPageMetadata({
+        locale,
+        path: "/terms",
+        title: "Terms of Service",
+        description:
+            "Commercial Terms of Service governing RFQ quotations, custom CAD drawings, tooling, quality inspection, and global OEM component supply by Super Brass Industries.",
+        keywords: [
+            "Super Brass Industries terms of service",
+            "OEM manufacturing terms",
+            "Incoterms brass supply",
+        ],
+    });
+}
 
 const TERMS_SECTIONS: LegalSectionItem[] = [
     {
@@ -102,20 +123,42 @@ const TERMS_SECTIONS: LegalSectionItem[] = [
     },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage({ params }: TermsPageProps) {
+    const { locale } = await params;
+
+    const schemas = [
+        buildWebPageSchema(
+            "WebPage",
+            "Terms of Service",
+            "Commercial terms governing RFQ submissions, custom CNC brass manufacturing, quality verification, and international OEM deliveries.",
+            "/terms",
+            locale
+        ),
+        buildBreadcrumbSchema(
+            [
+                { name: "Home", path: "/" },
+                { name: "Terms of Service", path: "/terms" },
+            ],
+            locale
+        ),
+    ];
+
     return (
-        <LegalDocumentLayout
-            eyebrow="Legal & Commercial Terms"
-            title="Terms of Service"
-            subtitle="Commercial terms governing RFQ submissions, custom CNC brass manufacturing, quality verification, and international OEM deliveries."
-            effectiveDate="November 2026"
-            documentCode="SBI-TOS-2026"
-            summaryNote="These Terms of Service outline the standard commercial and engineering framework between Super Brass Industries (Jamnagar, India) and our global OEM customers, covering quotation validity, drawing tolerances, NDA confidentiality, and export delivery terms."
-            sections={TERMS_SECTIONS}
-            crossLink={{
-                label: "Read Privacy Policy",
-                href: "/privacy-policy",
-            }}
-        />
+        <>
+            <JsonLd data={schemas} />
+            <LegalDocumentLayout
+                eyebrow="Legal & Commercial Terms"
+                title="Terms of Service"
+                subtitle="Commercial terms governing RFQ submissions, custom CNC brass manufacturing, quality verification, and international OEM deliveries."
+                effectiveDate="November 2026"
+                documentCode="SBI-TOS-2026"
+                summaryNote="These Terms of Service outline the standard commercial and engineering framework between Super Brass Industries (Jamnagar, India) and our global OEM customers, covering quotation validity, drawing tolerances, NDA confidentiality, and export delivery terms."
+                sections={TERMS_SECTIONS}
+                crossLink={{
+                    label: "Read Privacy Policy",
+                    href: "/privacy-policy",
+                }}
+            />
+        </>
     );
 }

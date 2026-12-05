@@ -2,9 +2,16 @@ import CategoryBreadcrumbs from "@/components/pages/category/CategoryBreadcrumbs
 import CategoryCustomOemBanner from "@/components/pages/category/CategoryCustomOemBanner";
 import CategoryHeroShowcase from "@/components/pages/category/CategoryHeroShowcase";
 import CategoryRelatedGrid from "@/components/pages/category/CategoryRelatedGrid";
+import HomeCTA from "@/components/pages/home/cta/HomeCTA";
+import JsonLd from "@/components/shared/JsonLd";
 import { CATEGORIES } from "@/constants/categories";
 import { CATEGORY_DETAILS } from "@/constants/category-details";
 import { routing } from "@/i18n/routing";
+import {
+    buildBreadcrumbSchema,
+    buildProductSchema,
+    createPageMetadata,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,38 +38,39 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-    const { slug } = await params;
+    const { locale, slug } = await params;
     const category = CATEGORY_DETAILS[slug];
     const baseCategory = CATEGORIES.find((c) => c.slug === slug);
 
     if (!category) {
         return {
-            title: "Category Not Found | Super Brass Industries",
+            title: "Category Not Found",
         };
     }
 
     const displayTitle = baseCategory?.title ?? category.shortTitle;
 
-    return {
-        title: `${displayTitle} Manufacturer & Exporter | Super Brass Industries`,
-        description: `${category.heroDescription} ISO 9001:2015 certified brass precision components manufacturer in Jamnagar, India.`,
-        openGraph: {
-            title: `${displayTitle} | Super Brass Industries`,
-            description: category.heroDescription,
-            images: [
-                {
-                    url: category.image,
-                    width: 600,
-                    height: 600,
-                    alt: displayTitle,
-                },
-            ],
-        },
-    };
+    return createPageMetadata({
+        locale,
+        path: `/categories/${slug}`,
+        title: `${displayTitle} Manufacturer & Exporter`,
+        description: `${category.heroDescription} Tolerance: ${category.capabilities.tolerance}. ISO 9001:2015 certified OEM manufacturer in Jamnagar, India.`,
+        keywords: [
+            displayTitle,
+            `${displayTitle} manufacturer India`,
+            `${displayTitle} Jamnagar`,
+            category.eyebrow,
+            ...category.variants.slice(0, 4),
+            "CW614N",
+            "IS 319",
+        ],
+        image: category.image,
+        imageAlt: displayTitle,
+    });
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
-    const { slug } = await params;
+    const { locale, slug } = await params;
     const category = CATEGORY_DETAILS[slug];
     const baseCategory = CATEGORIES.find((c) => c.slug === slug);
 
@@ -72,8 +80,22 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
     const displayTitle = baseCategory?.title ?? category.shortTitle;
 
+    const schemas = [
+        buildProductSchema(category, displayTitle, locale),
+        buildBreadcrumbSchema(
+            [
+                { name: "Home", path: "/" },
+                { name: "Categories", path: "/categories" },
+                { name: displayTitle, path: `/categories/${category.slug}` },
+            ],
+            locale
+        ),
+    ];
+
     return (
         <main className="min-h-screen bg-white">
+            <JsonLd data={schemas} />
+
             {/* Top Breadcrumb & Quick Switch Bar */}
             <CategoryBreadcrumbs
                 currentSlug={category.slug}
@@ -90,7 +112,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <CategoryRelatedGrid currentSlug={category.slug} />
 
             {/* Global Final CTA Banner */}
-            {/* <HomeCTA /> */}
+            <HomeCTA />
         </main>
     );
 }

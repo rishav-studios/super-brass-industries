@@ -1,18 +1,17 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import {
-    MapPin,
-    Phone,
-    Mail,
-    Clock,
+    Building,
     CheckCircle2,
-    MessageSquare,
-    ExternalLink,
+    Clock,
     FileCheck,
     Globe,
-    Building,
+    Mail,
+    MapPin,
+    MessageSquare,
+    Phone
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function ContactInfo() {
     const t = useTranslations("Contact");
@@ -35,7 +34,7 @@ export default function ContactInfo() {
     return (
         <div className="space-y-6">
             {/* Factory & Headquarters Card */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xl shadow-slate-100/60 relative overflow-hidden">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-6 sm:p-8 shadow-xl shadow-slate-100/60 relative overflow-hidden">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-md w-max mb-4">
                     <Building className="w-3.5 h-3.5" />
                     Jamnagar • India's Brass Capital
@@ -125,7 +124,7 @@ export default function ContactInfo() {
             </div>
 
             {/* Global Operating Hours & Response Time */}
-            <div className="bg-[#f8f9fc] rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
                 <div className="flex items-center gap-2 mb-4">
                     <div className="p-1.5 bg-primary text-white rounded-md">
                         <Globe className="w-4 h-4" />
@@ -158,7 +157,7 @@ export default function ContactInfo() {
             </div>
 
             {/* RFQ Drawing Guidelines Checklist */}
-            <div className="bg-primary text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
+            <div className="bg-primary text-white rounded-xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
                 <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="flex items-center gap-2 mb-3">

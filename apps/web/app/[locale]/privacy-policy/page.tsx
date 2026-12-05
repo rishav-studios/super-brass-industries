@@ -1,11 +1,32 @@
 import LegalDocumentLayout, { LegalSectionItem } from "@/components/pages/legal/LegalDocumentLayout";
+import JsonLd from "@/components/shared/JsonLd";
+import {
+    buildBreadcrumbSchema,
+    buildWebPageSchema,
+    createPageMetadata,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-    title: "Privacy Policy | Super Brass Industries",
-    description:
-        "How Super Brass Industries collects, protects, and safeguards business contact details, RFQ inquiries, and confidential 2D/3D engineering drawings.",
-};
+interface PrivacyPolicyPageProps {
+    params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: PrivacyPolicyPageProps): Promise<Metadata> {
+    const { locale } = await params;
+
+    return createPageMetadata({
+        locale,
+        path: "/privacy-policy",
+        title: "Privacy Policy",
+        description:
+            "How Super Brass Industries collects, protects, and safeguards business contact details, RFQ inquiries, and confidential 2D/3D engineering drawings.",
+        keywords: [
+            "Super Brass Industries privacy policy",
+            "CAD drawing confidentiality",
+            "NDA data protection",
+        ],
+    });
+}
 
 const PRIVACY_SECTIONS: LegalSectionItem[] = [
     {
@@ -89,20 +110,42 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
     },
 ];
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
+    const { locale } = await params;
+
+    const schemas = [
+        buildWebPageSchema(
+            "WebPage",
+            "Privacy Policy",
+            "How Super Brass Industries safeguards business contact information, RFQ specifications, and confidential engineering drawings.",
+            "/privacy-policy",
+            locale
+        ),
+        buildBreadcrumbSchema(
+            [
+                { name: "Home", path: "/" },
+                { name: "Privacy Policy", path: "/privacy-policy" },
+            ],
+            locale
+        ),
+    ];
+
     return (
-        <LegalDocumentLayout
-            eyebrow="Data Protection & Confidentiality"
-            title="Privacy Policy"
-            subtitle="How Super Brass Industries safeguards business contact information, RFQ specifications, and confidential engineering drawings."
-            effectiveDate="November 2026"
-            documentCode="SBI-PP-2026"
-            summaryNote="Your technical drawings and business inquiries are treated with strict industrial confidentiality. We collect only the contact and CAD data needed to prepare quotations and deliver components, and we never sell or share your information with unauthorized third parties."
-            sections={PRIVACY_SECTIONS}
-            crossLink={{
-                label: "Read Terms of Service",
-                href: "/terms",
-            }}
-        />
+        <>
+            <JsonLd data={schemas} />
+            <LegalDocumentLayout
+                eyebrow="Data Protection & Confidentiality"
+                title="Privacy Policy"
+                subtitle="How Super Brass Industries safeguards business contact information, RFQ specifications, and confidential engineering drawings."
+                effectiveDate="November 2026"
+                documentCode="SBI-PP-2026"
+                summaryNote="Your technical drawings and business inquiries are treated with strict industrial confidentiality. We collect only the contact and CAD data needed to prepare quotations and deliver components, and we never sell or share your information with unauthorized third parties."
+                sections={PRIVACY_SECTIONS}
+                crossLink={{
+                    label: "Read Terms of Service",
+                    href: "/terms",
+                }}
+            />
+        </>
     );
 }

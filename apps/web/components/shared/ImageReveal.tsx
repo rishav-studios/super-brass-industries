@@ -32,7 +32,7 @@ export default function ImageReveal({
     return (
         <div
             ref={ref}
-            className={`relative overflow-hidden w-full ${aspectRatio} ${className}`}
+            className={`relative overflow-hidden w-full h-full ${aspectRatio} ${className}`}
         >
             <motion.div
                 initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -51,7 +51,7 @@ export default function ImageReveal({
                         alt={alt}
                         fill
                         className={`object-cover ${imageClassName}`}
-                        sizes="(max-w-768px) 100vw, 50vw"
+                        // sizes="(max-w-768px) 100vw, 50vw"
                         {...imageProps}
                     />
 
