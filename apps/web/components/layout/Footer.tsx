@@ -84,6 +84,7 @@ const Footer = () => {
         company: [
             { id: "company-about", label: t('links.about'), href: "/about" },
             { id: "company-categories", label: t('links.categories'), href: "/categories" },
+            { id: "company-blogs", label: t.has('links.blog' as any) ? t('links.blog' as any) : "Blog", href: "/blogs/" },
             { id: "company-contact", label: t('links.contact'), href: "/contact" },
         ],
         legal: [

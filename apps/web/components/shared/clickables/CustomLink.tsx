@@ -12,6 +12,7 @@ type BaseCustomLinkProps = {
     children: ReactNode;
     className?: string;
     isNormal?: boolean;
+    native?: boolean;
     style?: MotionStyle;
     target?: React.HTMLAttributeAnchorTarget;
 };
@@ -75,7 +76,7 @@ const AnimatedText = ({ children }: { children: ReactNode }) => {
 
 export const CustomLink = (props: CustomLinkProps) => {
 
-    const { children, className, variant = "hover-underline", href, isNormal = false, style, target, ...rest } = props;
+    const { children, className, variant = "hover-underline", href, isNormal = false, native = false, style, target, ...rest } = props;
 
     const childrenArray = Children.toArray(children)
     const hasIcon = childrenArray.some((child) => isValidElement(child))
@@ -98,6 +99,18 @@ export const CustomLink = (props: CustomLinkProps) => {
 
     const MotionNextLink = motion.create(Link)
     if (href) {
+        if (native || href.startsWith("/blogs")) {
+            return (
+                <motion.a href={href} className={combinedVariantClassName} target={target} style={style}>
+                    {isNormal ? children : (
+                        <span className="flex items-center gap-1">
+                            <AnimatedText>{children}</AnimatedText>
+                        </span>
+                    )}
+                </motion.a>
+            );
+        }
+
         return (
             <MotionNextLink href={href} className={combinedVariantClassName} target={target} style={style} {...rest}>
                 {isNormal ? children : (

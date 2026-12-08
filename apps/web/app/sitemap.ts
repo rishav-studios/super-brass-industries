@@ -1,4 +1,3 @@
-import { BLOG_POSTS } from "@/constants/blogs";
 import { CATEGORIES } from "@/constants/categories";
 import { routing } from "@/i18n/routing";
 import type { MetadataRoute } from "next";
@@ -32,14 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
         priority: number;
     }> = [
-        { path: "", changeFrequency: "weekly", priority: 1.0 },
-        { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-        { path: "/categories", changeFrequency: "weekly", priority: 0.9 },
-        { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-        { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
-        { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
-        { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
-    ];
+            { path: "", changeFrequency: "weekly", priority: 1.0 },
+            { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+            { path: "/categories", changeFrequency: "weekly", priority: 0.9 },
+            { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+            { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
+            { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+        ];
 
     const categoryPages = CATEGORIES.map((cat) => ({
         path: `/categories/${cat.slug}`,
@@ -47,13 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.85,
     }));
 
-    const blogPages = BLOG_POSTS.map((post) => ({
-        path: `/blog/${post.slug}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-    }));
-
-    const allPages = [...staticPages, ...categoryPages, ...blogPages];
+    const allPages = [...staticPages, ...categoryPages];
 
     return allPages.flatMap((page) => {
         const languages = buildLanguageAlternates(page.path);

@@ -33,7 +33,7 @@ const NAV_LINK_DEFS: Omit<NavLink, 'name'>[] = [
     { href: "/about", type: "link", key: "about" },
     { href: "/categories", type: "dropdown", key: "categories" },
     { href: "/contact", type: "link", key: "contact" },
-    { href: "/blog", type: "link", key: "blog" },
+    { href: "/blogs/", type: "link", key: "blog" },
 ] as any;
 
 // Scroll range: transformation starts at 0px and completes at 150px
@@ -136,13 +136,23 @@ const MobileNavigation = ({
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: 0.1 + i * 0.05 }}
                                     >
-                                        <TransitionLink
-                                            href={link.href}
-                                            onClick={() => setIsOpen(false)}
-                                            className="block text-2xl font-bold py-4 text-white hover:text-primary transition-colors border-b border-white/5"
-                                        >
-                                            {t(link.key as any)}
-                                        </TransitionLink>
+                                        {link.href.startsWith("/blogs") ? (
+                                            <a
+                                                href={link.href}
+                                                onClick={() => setIsOpen(false)}
+                                                className="block text-2xl font-bold py-4 text-white hover:text-primary transition-colors border-b border-white/5"
+                                            >
+                                                {t.has(link.key as any) ? t(link.key as any) : "Blog"}
+                                            </a>
+                                        ) : (
+                                            <TransitionLink
+                                                href={link.href}
+                                                onClick={() => setIsOpen(false)}
+                                                className="block text-2xl font-bold py-4 text-white hover:text-primary transition-colors border-b border-white/5"
+                                            >
+                                                {t.has(link.key as any) ? t(link.key as any) : link.key}
+                                            </TransitionLink>
+                                        )}
                                     </motion.div>
                                 );
                             })}
@@ -228,10 +238,11 @@ const Navbar = ({ facilityCategories = [] }: NavbarProps) => {
                                 <CustomLink
                                     key={link.key}
                                     href={link.href}
+                                    native={link.href.startsWith("/blogs")}
                                     className="transition-colors"
                                     style={{ color: textColor }}
                                 >
-                                    {t(link.key as any)}
+                                    {t.has(link.key as any) ? t(link.key as any) : "Blog"}
                                 </CustomLink>
                             ))}
                         </div>
