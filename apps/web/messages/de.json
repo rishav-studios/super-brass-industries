@@ -4,6 +4,7 @@
     "about": "Über uns",
     "categories": "Kategorien",
     "contact": "Kontakt",
+    "blog": "Blog",
     "requestQuote": "Angebot anfragen"
   },
   "Footer": {
@@ -12,7 +13,7 @@
     "categories": "Kategorien",
     "contactUs": "Kontakt",
     "businessHours": "Geschäftszeiten",
-    "businessHoursValue": "Samstag–Donnerstag\n8:00–20:00 Uhr IST",
+    "businessHoursValue": "Samstag–Donnerstag\n8:30–20:00 Uhr IST",
     "viewAllCategories": "Alle Kategorien anzeigen",
     "globalAvailability": "Globale Verfügbarkeit & Geschäftszeiten",
     "indiaTime": "Indien (IST)",
@@ -38,9 +39,10 @@
     "subtitle": "Von Autoteilen bis zu elektrischen Stiften — Super Brass Industries produziert jährlich über 10 Millionen Präzisionskomponenten aus Messing für Hersteller in 18+ Ländern. Ihre Zeichnung, unser Handwerk.",
     "ctaQuote": "Angebot anfragen",
     "ctaExplore": "Kategorien erkunden",
-    "badge1": "24-Std. Angebotsantwort",
-    "badge2": "±0,005 mm Toleranz",
-    "badge3": "100% geprüfte Chargen",
+    "badge1": "10 Mio.+",
+    "badge2": "18+",
+    "badge3": "±0,01",
+    "badge4": "24 Std.",
     "stat1Label": "Komponenten / Jahr",
     "stat2Label": "Exportländer",
     "stat3Label": "mm Toleranz",
@@ -216,12 +218,17 @@
       "eyebrow": "Über Super Brass Industries",
       "titleStart": "In Jamnagar gefertigt. Von Herstellern ",
       "titleHighlight": "weltweit vertraut.",
-      "subtitle": "Seit 2021 fertigen wir Präzisionsmessingkomponenten für Unternehmen, die sich kein einziges fehlerhaftes Teil leisten können. Dies ist unsere Geschichte."
+      "subtitle": "Seit 2012 fertigen wir Präzisionsmessingkomponenten für Unternehmen, die sich kein einziges fehlerhaftes Teil leisten können. Dies ist unsere Geschichte."
     },
     "intro": {
       "eyebrow": "Unser Fundament",
+      "statementStart": "Super Brass Industries fertigt und liefert ",
+      "statementHighlight": "Präzisionskomponenten aus Messing",
+      "statementEnd": " für Branchen wie Automobil, Elektrotechnik, Gas und Sanitär.",
+      "body": "Seit unserer Gründung 2012 in Jamnagar wird jedes Bauteil unter strenger interner Qualitätskontrolle CNC-gefertigt — beständig gegen Korrosion, hohen Druck und OEM-Dauerbetrieb. So senken wir Ihr Lieferkettenrisiko.",
+      "cta": "Kategorien erkunden",
       "heading": "Ein junges Unternehmen mit einer altmodischen Besessenheit: es richtig machen",
-      "p1": "Super Brass Industries wurde 2021 in Jamnagar, Gujarat gegründet — der unbestrittenen Messinghauptstadt Indiens. Unsere Gründer wuchsen um Drehbänke und Drehzentren auf und gründeten das Unternehmen mit einer einfachen Überzeugung: Globale Käufer verdienen einen Lieferanten, der ihre Zeichnung wie einen Vertrag behandelt.",
+      "p1": "Super Brass Industries wurde 2012 in Jamnagar, Gujarat gegründet — der unbestrittenen Messinghauptstadt Indiens. Unsere Gründer wuchsen um Drehbänke und Drehzentren auf und gründeten das Unternehmen mit einer einfachen Überzeugung: Globale Käufer verdienen einen Lieferanten, der ihre Zeichnung wie einen Vertrag behandelt.",
       "p2": "Heute betreiben wir eine moderne Anlage mit CNC-Drehzentren, Hochgeschwindigkeits-Traub-Maschinen, Gewindewalzen, Rändelbearbeitung und einem eigenen Qualitätslabor. Als OEM-Hersteller beliefern wir Kunden aus der Automobil-, Elektro-, Gas- und Sanitärindustrie direkt — ohne Handelsebene dazwischen.",
       "stats": {
         "established": "Gegründet",
@@ -230,35 +237,35 @@
       }
     },
     "journey": {
-      "eyebrow": "Company Journey",
-      "heading": "2012 → 2026: From a workshop to a global facility",
+      "eyebrow": "Unternehmensgeschichte",
+      "heading": "Von der Werkstatt zum globalen Werk",
       "2012": {
-        "title": "The Beginning",
-        "desc": "Super Brass Industries is founded in Jamnagar — the brass capital of India — with a small workshop and a commitment to precision engineering."
+        "title": "Der Anfang",
+        "desc": "Super Brass Industries wird in Jamnagar — der Messinghauptstadt Indiens — mit einer kleinen Werkstatt und einem klaren Bekenntnis zur Präzisionstechnik gegründet."
       },
       "2015": {
-        "title": "Building the Foundation",
-        "desc": "Expanded the facility and added CNC turning centres, establishing the core machining capabilities that define the company today."
+        "title": "Das Fundament",
+        "desc": "Erweiterung des Werks um CNC-Drehzentren — der Grundstein für die Zerspanungskompetenz, die das Unternehmen bis heute prägt."
       },
       "2017": {
-        "title": "Scaling Production",
-        "desc": "Installed high-speed traub machines and grew monthly output to serve automotive and electrical industry clients across India."
+        "title": "Ausbau der Produktion",
+        "desc": "Installation von Hochgeschwindigkeits-Traub-Maschinen und Steigerung der Monatsleistung für Kunden aus der Automobil- und Elektroindustrie in ganz Indien."
       },
       "2019": {
-        "title": "Quality Systems",
-        "desc": "Implemented formal quality management processes, in-house inspection lab, and material traceability systems across all production lines."
+        "title": "Qualitätssysteme",
+        "desc": "Einführung formaler Qualitätsmanagementprozesse, eines hauseigenen Prüflabors und lückenloser Materialrückverfolgbarkeit auf allen Produktionslinien."
       },
       "2021": {
-        "title": "Going Global",
-        "desc": "Shipped the first international consignments to the UAE and Germany, entering global OEM supply chains for the first time."
+        "title": "Der Schritt ins Ausland",
+        "desc": "Erste internationale Lieferungen in die VAE und nach Deutschland — der Eintritt in globale OEM-Lieferketten."
       },
       "2024": {
-        "title": "ISO 9001:2015 Certified",
-        "desc": "Achieved ISO certification, crossed 120 active clients including automotive OEM suppliers and electrical majors across 18+ countries."
+        "title": "ISO 9001:2015 zertifiziert",
+        "desc": "ISO-Zertifizierung erreicht und über 120 aktive Kunden gewonnen, darunter Automobilzulieferer und führende Elektrokonzerne in über 18 Ländern."
       },
       "2026": {
-        "title": "The Road Ahead",
-        "desc": "Commissioning a new automated facility with robotic loading, inline vision inspection, and doubled export capacity."
+        "title": "Der Weg nach vorn",
+        "desc": "Inbetriebnahme eines neuen automatisierten Werks mit Roboterbeladung, Inline-Bildverarbeitungsprüfung und verdoppelter Exportkapazität."
       }
     },
     "vision": {
@@ -359,7 +366,7 @@
       },
       "hours": {
         "title": "Betriebszeiten",
-        "schedule": "Montag – Samstag: 8:00 – 20:00 Uhr IST (Sonntags geschlossen)"
+        "schedule": "Samstag – Donnerstag: 8:30 – 20:00 Uhr IST (freitags geschlossen)"
       },
       "checklist": {
         "title": "Für schnelle 24-Stunden-Angebote",

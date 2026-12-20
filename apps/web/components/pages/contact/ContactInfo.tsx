@@ -17,7 +17,7 @@ export default function ContactInfo() {
     const t = useTranslations("Contact");
 
     const timezones = [
-        { label: "India (IST)", hours: "8:00 AM – 8:00 PM", status: "Active Now" },
+        { label: "India (IST)", hours: "8:30 AM – 8:00 PM", status: "Active Now" },
         { label: "Europe (CET)", hours: "9:00 AM – 5:00 PM", status: "Sales Desk" },
         { label: "USA (EST)", hours: "8:00 AM – 5:00 PM", status: "24h Response" },
         { label: "Middle East (GST)", hours: "8:30 AM – 5:30 PM", status: "Export Line" },
@@ -35,7 +35,7 @@ export default function ContactInfo() {
         <div className="space-y-6">
             {/* Factory & Headquarters Card */}
             <div className="bg-white rounded-xl border border-slate-200/80 p-6 sm:p-8 shadow-xl shadow-slate-100/60 relative overflow-hidden">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-md w-max mb-4">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-md w-fit max-w-full mb-4">
                     <Building className="w-3.5 h-3.5" />
                     Jamnagar • India's Brass Capital
                 </div>
@@ -96,7 +96,7 @@ export default function ContactInfo() {
                             </span>
                             <a
                                 href={`mailto:${t("info.directHotlines.rfqEmail")}`}
-                                className="text-sm sm:text-base font-bold text-primary hover:text-amber-600 transition-colors"
+                                className="text-sm sm:text-base font-bold text-primary hover:text-amber-600 transition-colors break-all"
                             >
                                 {t("info.directHotlines.rfqEmail")}
                             </a>
@@ -134,7 +134,7 @@ export default function ContactInfo() {
                     </h4>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mb-4">
                     {timezones.map((tz) => (
                         <div key={tz.label} className="p-3 bg-white rounded-xl border border-slate-100">
                             <span className="text-xs font-semibold text-slate-800 block truncate">

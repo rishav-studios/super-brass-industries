@@ -4,6 +4,7 @@
     "about": "Chi siamo",
     "categories": "Categorie",
     "contact": "Contatti",
+    "blog": "Blog",
     "requestQuote": "Richiedi preventivo"
   },
   "Footer": {
@@ -12,7 +13,7 @@
     "categories": "Categorie",
     "contactUs": "Contattaci",
     "businessHours": "Orari di lavoro",
-    "businessHoursValue": "Sabato–Giovedì\ndalle 8:00 alle 20:00 IST",
+    "businessHoursValue": "Sabato–Giovedì\ndalle 8:30 alle 20:00 IST",
     "viewAllCategories": "Vedi tutte le categorie",
     "globalAvailability": "Disponibilità globale e orari di ufficio",
     "indiaTime": "India (IST)",
@@ -38,9 +39,10 @@
     "subtitle": "Da parti auto a spine elettriche — Super Brass Industries produce oltre 10 milioni di componenti in ottone di precisione all'anno per produttori in 18+ paesi. Il tuo disegno, la nostra maestria.",
     "ctaQuote": "Richiedi preventivo",
     "ctaExplore": "Esplora le categorie",
-    "badge1": "Risposta preventivo in 24h",
-    "badge2": "±0,005 mm di tolleranza",
-    "badge3": "100% lotti ispezionati",
+    "badge1": "10 mln+",
+    "badge2": "18+",
+    "badge3": "±0,01",
+    "badge4": "24 ore",
     "stat1Label": "Componenti / Anno",
     "stat2Label": "Paesi esportatori",
     "stat3Label": "mm di tolleranza",
@@ -216,12 +218,17 @@
       "eyebrow": "Chi è Super Brass Industries",
       "titleStart": "Prodotto a Jamnagar. Scelto da produttori ",
       "titleHighlight": "di tutto il mondo.",
-      "subtitle": "Dal 2021, produciamo componenti in ottone di precisione per aziende che non possono permettersi nemmeno un pezzo difettoso. Questa è la nostra storia."
+      "subtitle": "Dal 2012, produciamo componenti in ottone di precisione per aziende che non possono permettersi nemmeno un pezzo difettoso. Questa è la nostra storia."
     },
     "intro": {
       "eyebrow": "Le nostre origini",
+      "statementStart": "Super Brass Industries produce e fornisce ",
+      "statementHighlight": "componenti in ottone di precisione",
+      "statementEnd": " per settori come automotive, elettrico, gas e idraulico.",
+      "body": "Fin dalla nostra fondazione a Jamnagar nel 2012, ogni componente che produciamo è lavorato a CNC sotto un rigoroso controllo qualità interno, per resistere a corrosione, alte pressioni e funzionamento OEM continuo — riducendo il rischio nella tua catena di fornitura.",
+      "cta": "Esplora le categorie",
       "heading": "Una giovane azienda con un'ossessione d'altri tempi: fare le cose per bene",
-      "p1": "Super Brass Industries è stata fondata nel 2021 a Jamnagar, Gujarat — l'indiscussa capitale dell'ottone in India. I nostri fondatori sono cresciuti intorno a torni e centri di tornitura, e hanno avviato l'azienda con una semplice convinzione: gli acquirenti globali meritano un fornitore che tratti il loro disegno come un contratto.",
+      "p1": "Super Brass Industries è stata fondata nel 2012 a Jamnagar, Gujarat — l'indiscussa capitale dell'ottone in India. I nostri fondatori sono cresciuti intorno a torni e centri di tornitura, e hanno avviato l'azienda con una semplice convinzione: gli acquirenti globali meritano un fornitore che tratti il loro disegno come un contratto.",
       "p2": "Oggi gestiamo un impianto moderno con centri di tornitura CNC, macchine traub ad alta velocità, laminazione di filetti, zigrinatura e un laboratorio qualità dedicato. Come produttori OEM, serviamo direttamente i clienti dei settori automotive, elettrico, gas e idraulica — senza strati commerciali intermedi.",
       "stats": {
         "established": "Fondata",
@@ -230,35 +237,35 @@
       }
     },
     "journey": {
-      "eyebrow": "Company Journey",
-      "heading": "2012 → 2026: From a workshop to a global facility",
+      "eyebrow": "Il nostro percorso",
+      "heading": "Da officina a stabilimento globale",
       "2012": {
-        "title": "The Beginning",
-        "desc": "Super Brass Industries is founded in Jamnagar — the brass capital of India — with a small workshop and a commitment to precision engineering."
+        "title": "Gli inizi",
+        "desc": "Super Brass Industries nasce a Jamnagar — la capitale indiana dell'ottone — con una piccola officina e un forte impegno per l'ingegneria di precisione."
       },
       "2015": {
-        "title": "Building the Foundation",
-        "desc": "Expanded the facility and added CNC turning centres, establishing the core machining capabilities that define the company today."
+        "title": "Le fondamenta",
+        "desc": "Ampliamento dello stabilimento e introduzione dei centri di tornitura CNC, le capacità di lavorazione che ancora oggi definiscono l'azienda."
       },
       "2017": {
-        "title": "Scaling Production",
-        "desc": "Installed high-speed traub machines and grew monthly output to serve automotive and electrical industry clients across India."
+        "title": "Crescita produttiva",
+        "desc": "Installazione di torni traub ad alta velocità e aumento della produzione mensile per servire clienti dei settori automotive ed elettrico in tutta l'India."
       },
       "2019": {
-        "title": "Quality Systems",
-        "desc": "Implemented formal quality management processes, in-house inspection lab, and material traceability systems across all production lines."
+        "title": "Sistemi di qualità",
+        "desc": "Introduzione di processi formali di gestione della qualità, di un laboratorio di ispezione interno e della tracciabilità dei materiali su tutte le linee produttive."
       },
       "2021": {
-        "title": "Going Global",
-        "desc": "Shipped the first international consignments to the UAE and Germany, entering global OEM supply chains for the first time."
+        "title": "Verso il mondo",
+        "desc": "Prime spedizioni internazionali verso Emirati Arabi Uniti e Germania, con l'ingresso nelle catene di fornitura OEM globali."
       },
       "2024": {
-        "title": "ISO 9001:2015 Certified",
-        "desc": "Achieved ISO certification, crossed 120 active clients including automotive OEM suppliers and electrical majors across 18+ countries."
+        "title": "Certificazione ISO 9001:2015",
+        "desc": "Ottenuta la certificazione ISO e superati i 120 clienti attivi, tra cui fornitori OEM automotive e grandi aziende del settore elettrico in oltre 18 paesi."
       },
       "2026": {
-        "title": "The Road Ahead",
-        "desc": "Commissioning a new automated facility with robotic loading, inline vision inspection, and doubled export capacity."
+        "title": "Il futuro",
+        "desc": "Avvio di un nuovo stabilimento automatizzato con carico robotizzato, ispezione con visione in linea e capacità di export raddoppiata."
       }
     },
     "vision": {
@@ -293,6 +300,82 @@
       "msme": "Impresa manifatturiera registrata presso il Governo Indiano, Jamnagar, Gujarat.",
       "docLabel": "Documentazione su richiesta:",
       "docDesc": "certificati di prova dei materiali, rapporti di ispezione dimensionale, rapporti di spessore della placcatura e documentazione PPAP sono disponibili con ogni spedizione su richiesta."
+    }
+  },
+  "Contact": {
+    "meta": {
+      "title": "Contatta Super Brass Industries | Jamnagar, India",
+      "description": "Contatta Super Brass Industries per componenti in ottone su misura, tornitura CNC di precisione, disegni tecnici e risposte alle richieste di offerta entro 24 ore."
+    },
+    "hero": {
+      "eyebrow": "Produzione diretta e richieste di offerta",
+      "titleStart": "Soluzioni di lavorazione di precisione, ",
+      "titleHighlight": "progettate per te",
+      "subtitle": "Inviaci i disegni dei tuoi componenti su misura, le specifiche tecniche o i fabbisogni di volume. Il nostro team di ingegneria garantisce un preventivo dettagliato e una revisione DFM entro 24 ore.",
+      "badges": {
+        "turnaround": "Risposta preventivo in 24h",
+        "nda": "NDA e sicurezza dei disegni",
+        "tolerance": "Tolleranza ±0,005 mm",
+        "exports": "18+ destinazioni di export"
+      }
+    },
+    "form": {
+      "title": "Invia una richiesta / richiesta di offerta",
+      "subtitle": "Compila il modulo tecnico qui sotto. Tutti i disegni e le specifiche proprietarie sono trattati con la massima riservatezza.",
+      "nameLabel": "Nome e cognome",
+      "namePlaceholder": "es. Mario Rossi",
+      "emailLabel": "Email aziendale",
+      "emailPlaceholder": "nome@azienda.com",
+      "contactLabel": "Telefono / WhatsApp",
+      "contactPlaceholder": "+39 333 123 4567 o +91 98765 43210",
+      "companyLabel": "Azienda / Organizzazione",
+      "companyPlaceholder": "es. Acme Lavorazioni S.r.l.",
+      "optionalBadge": "Facoltativo",
+      "subjectLabel": "Oggetto della richiesta",
+      "subjectPlaceholder": "es. RFQ tornitura CNC su misura - Codice SB-402",
+      "quickSubjectsLabel": "Argomento rapido:",
+      "messageLabel": "Specifiche e requisiti del progetto",
+      "messagePlaceholder": "Indica la qualità del materiale (es. CW614N, IS 319, CuZn39Pb3), la quantità annua prevista, le dimensioni dei lotti, la finitura superficiale, le tolleranze o i dettagli applicativi...",
+      "attachmentLabel": "Disegni e specifiche tecniche",
+      "attachmentHint": "PDF, file CAD (DWG, DXF, STEP, IGES), immagini (PNG, JPG) o archivio ZIP (max 15 MB)",
+      "dropzonePrompt": "Trascina qui i tuoi disegni CAD o documenti, oppure",
+      "dropzoneBrowse": "Sfoglia dal computer",
+      "removeFile": "Rimuovi file",
+      "submitButton": "Invia richiesta di offerta",
+      "submittingButton": "Invio in corso...",
+      "successTitle": "Richiesta ricevuta con successo!",
+      "successDesc": "Grazie per aver contattato Super Brass Industries. Il tuo codice di riferimento è",
+      "successFollowup": "Il nostro ufficio tecnico e preventivi sta esaminando le tue specifiche e ti risponderà entro 24 ore.",
+      "sendAnother": "Invia un'altra richiesta"
+    },
+    "info": {
+      "title": "Contatti diretti e dati dello stabilimento",
+      "subtitle": "Contatta direttamente il nostro stabilimento di Jamnagar o i nostri referenti commerciali dedicati.",
+      "factory": {
+        "title": "Stabilimento e sede centrale",
+        "address": "Plot No. 34-36, GIDC Phase II, Dared, Jamnagar - 361004, Gujarat, India",
+        "note": "Visite allo stabilimento e audit dei clienti sono benvenuti previo appuntamento."
+      },
+      "directHotlines": {
+        "title": "Linee dirette e assistenza",
+        "rfqEmail": "info@superbrassindustries.com",
+        "salesPhone": "+91 8320776463",
+        "salesPhoneLabel": "Ufficio vendite e offerte (WhatsApp disponibile)",
+        "adminPhone": "+91 8141100249",
+        "adminPhoneLabel": "Operazioni di stabilimento e amministrazione"
+      },
+      "hours": {
+        "title": "Orari dello stabilimento",
+        "schedule": "Sabato – Giovedì: 8:30 – 20:00 IST (chiuso il venerdì)"
+      },
+      "checklist": {
+        "title": "Per preventivi rapidi in 24 ore",
+        "item1": "Allega il disegno 2D in PDF con tolleranze dimensionali e indicazioni delle filettature",
+        "item2": "Fornisci i file CAD 3D (STEP / IGES) per componenti torniti complessi",
+        "item3": "Specifica la lega di ottone (CuZn39Pb3, IS 319 Gr. I, CW614N, Eco Brass)",
+        "item4": "Indica le quantità del lotto campione e della produzione annua",
+        "item5": "Segnala eventuali finiture superficiali speciali (nichel, cromo, stagno, naturale)"
+      }
     }
   },
   "LanguageSwitcher": {

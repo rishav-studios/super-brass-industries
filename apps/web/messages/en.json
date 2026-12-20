@@ -13,7 +13,7 @@
     "categories": "Categories",
     "contactUs": "Contact Us",
     "businessHours": "Business Hours",
-    "businessHoursValue": "Saturday–Thursday\n8:00 am to 8:00 pm IST",
+    "businessHoursValue": "Saturday–Thursday\n8:30 am to 8:00 pm IST",
     "viewAllCategories": "View all categories",
     "globalAvailability": "Global Availability & Office Hours",
     "indiaTime": "India (IST)",
@@ -39,9 +39,10 @@
     "subtitle": "From auto parts to electrical pins — Super Brass Industries manufactures 10M+ precision brass components a year for manufacturers across 18+ countries. Your drawing, our craftsmanship.",
     "ctaQuote": "Request a Quote",
     "ctaExplore": "Explore Categories",
-    "badge1": "24-hr Quote Response",
-    "badge2": "±0.005 mm Tolerance",
-    "badge3": "100% Inspected Batches",
+    "badge1": "10M+",
+    "badge2": "18+",
+    "badge3": "±0.01",
+    "badge4": "24 hrs",
     "stat1Label": "Components / Year",
     "stat2Label": "Export Countries",
     "stat3Label": "mm Tolerance",
@@ -217,7 +218,7 @@
       "eyebrow": "About Super Brass Industries",
       "titleStart": "Built in Jamnagar. Trusted by manufacturers ",
       "titleHighlight": "worldwide.",
-      "subtitle": "Since 2021, we have manufactured precision brass components for companies that cannot afford a single defective part. This is our story."
+      "subtitle": "Since 2012, we have manufactured precision brass components for companies that cannot afford a single defective part. This is our story."
     },
     "intro": {
       "eyebrow": "About Super Brass",
@@ -365,7 +366,7 @@
       },
       "hours": {
         "title": "Plant Operating Hours",
-        "schedule": "Monday – Saturday: 8:00 AM – 8:00 PM IST (Closed Sundays)"
+        "schedule": "Saturday – Thursday: 8:30 AM – 8:00 PM IST (Closed Fridays)"
       },
       "checklist": {
         "title": "For Fast 24-Hour Quotations",

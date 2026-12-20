@@ -1,8 +1,8 @@
 "use client"
 
 import { cn } from "@super/ui/lib/utils";
-import { Easing, motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
+import { Easing, motion } from "motion/react";
 
 const EASE: Easing = [0.22, 1, 0.36, 1];
 
@@ -11,19 +11,13 @@ type HeroVideoProps = {
 }
 
 const HeroVideo = ({ className }: HeroVideoProps) => {
-    const containerRef = useRef<HTMLDivElement>(null)
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start 80%", "start start"]
-    })
-    const width = useTransform(scrollYProgress, [0, 1], ["90%", "100%"])
-    const borderRadius = useTransform(scrollYProgress, [0, 1], [16, 0])
+    const revealed = useIntroRevealed();
     return (
         <>
             <motion.div
                 className={cn("absolute inset-0", className)}
                 initial={{ scale: 1.12 }}
-                animate={{ scale: 1 }}
+                animate={revealed ? { scale: 1 } : undefined}
                 transition={{ duration: 2.4, ease: EASE }}
             >
                 <video

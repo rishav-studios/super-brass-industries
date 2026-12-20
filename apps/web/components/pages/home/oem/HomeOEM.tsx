@@ -2,6 +2,7 @@
 
 import Fade from "@/components/animations/Fade"
 import Container from "@/components/layout/Container"
+import { useIntroRevealed } from "@/components/layout/intro/introState"
 import Section from "@/components/layout/Section"
 import BackgroundNoise from "@/components/shared/BackgroundNoise"
 import { Arrow, CustomLink } from "@/components/shared/clickables/CustomLink"
@@ -15,6 +16,7 @@ const EASE: Easing = [0.25, 0.1, 0.25, 0.95]
 
 const HomeOEM = () => {
     const t = useTranslations('HomeOEM');
+    const revealed = useIntroRevealed();
 
     const FEATURES = [
         {
@@ -50,12 +52,12 @@ const HomeOEM = () => {
                         <EyeBrow light className="backdrop-blur">{t('eyebrow')}</EyeBrow>
                     </Fade>
 
-                    <h2 className="text-5xl sm:text-6xl lg:text-7xl flex flex-col font-bold tracking-tight text-white leading-[1.05]">
+                    <h2 className="text-4xl min-[400px]:text-5xl sm:text-6xl lg:text-7xl flex flex-col font-bold tracking-tight text-white leading-[1.05]">
 
                         <motion.span
                             className="block"
                             initial={{ y: "110%", opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
+                            whileInView={revealed ? { y: 0, opacity: 1 } : undefined}
                             viewport={{ once: true, amount: 0.5 }}
                             transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
                         >
@@ -64,7 +66,7 @@ const HomeOEM = () => {
                         <motion.span
                             className="block"
                             initial={{ y: "110%", opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
+                            whileInView={revealed ? { y: 0, opacity: 1 } : undefined}
                             viewport={{ once: true, amount: 0.5 }}
                             transition={{ duration: 0.9, delay: 0.22, ease: EASE }}
                         >
@@ -107,9 +109,9 @@ const HomeOEM = () => {
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pt-8 border-t border-white/10">
                     {/* Stats */}
                     <Fade>
-                        <div className="flex items-center gap-8 lg:gap-12">
+                        <div className="flex flex-wrap items-center gap-y-4 gap-x-6 sm:gap-8 lg:gap-12">
                             {STATS.map((stat, i) => (
-                                <div key={stat.label} className={`flex items-baseline gap-3 ${i !== 0 ? "pl-8 lg:pl-12 border-l border-white/15" : ""}`}>
+                                <div key={stat.label} className={`flex items-baseline gap-3 ${i !== 0 ? "pl-6 sm:pl-8 lg:pl-12 border-l border-white/15" : ""}`}>
                                     <span className="text-2xl sm:text-3xl font-bold text-white">
                                         {stat.value}
                                     </span>

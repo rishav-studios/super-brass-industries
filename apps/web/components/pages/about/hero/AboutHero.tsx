@@ -2,6 +2,7 @@
 
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { Easing } from "motion";
@@ -13,6 +14,7 @@ const EASE: Easing = [0.25, 0.1, 0.25, 0.95];
 
 const AboutHero = () => {
     const t = useTranslations('About');
+    const revealed = useIntroRevealed();
     const [isScaled, setIsScaled] = useState(false);
 
     useEffect(() => {
@@ -24,7 +26,7 @@ const AboutHero = () => {
         <Section className="p-0! overflow-hidden relative min-h-max">
             <div className="absolute inset-0">
                 <Image
-                    src="/about/hero.webp"
+                    src="/about/mission-cnc.jpg"
                     alt="Super Brass Industries facility"
                     fill
                     className="object-cover opacity-25"
@@ -33,14 +35,14 @@ const AboutHero = () => {
             <div className="absolute inset-0 bg-primary" />
 
 
-            <Container className="relative pt-40 pb-24 lg:pt-48 lg:pb-32">
+            <Container className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-48 lg:pb-32">
                 <Fade>
                     <EyeBrow light className="mb-5">{t('hero.eyebrow')}</EyeBrow>
                 </Fade>
                 <Fade delay={0.2}>
                     <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05] max-w-3xl">
                         <span className="block overflow-hidden pb-2">
-                            {t('hero.titleStart')}<span className={`relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto before:origin-left before:animate-[drawLine_0.8s_ease-out_0.5s_both]`}>{t('hero.titleHighlight')}</span>
+                            {t('hero.titleStart')}<span className={`relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto before:origin-left before:animate-[drawLine_0.8s_ease-out_0.5s_both] ${revealed ? "" : "before:[animation-play-state:paused]!"}`}>{t('hero.titleHighlight')}</span>
                         </span>
                     </h1>
                 </Fade>

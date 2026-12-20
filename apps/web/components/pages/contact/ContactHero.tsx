@@ -2,6 +2,7 @@
 
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { Clock, Cpu, Globe2, ShieldCheck } from "lucide-react";
@@ -13,6 +14,7 @@ const EASE: Easing = [0.25, 0.1, 0.25, 0.95];
 
 const ContactHero = () => {
     const t = useTranslations('Contact');
+    const revealed = useIntroRevealed();
 
     const trustBadges = [
         { icon: Clock, label: t('hero.badges.turnaround'), desc: "Guaranteed DFM review" },
@@ -26,7 +28,7 @@ const ContactHero = () => {
             {/* Background Image & Brass/Navy Gradient Overlay */}
             <div className="absolute inset-0 pointer-events-none">
                 <Image
-                    src="/about/hero.webp"
+                    src="/about/mission-cnc.jpg"
                     alt="Super Brass Industries Machining Facility"
                     fill
                     priority
@@ -35,7 +37,7 @@ const ContactHero = () => {
             </div>
             <div className="absolute inset-0 bg-primary" />
 
-            <Container className="relative pt-48 pb-24 lg:pt-50 lg:pb-28">
+            <Container className="relative pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-50 lg:pb-28">
                 <div className="max-w-4xl">
                     <Fade>
                         <EyeBrow light className="mb-5">{t('hero.eyebrow')}</EyeBrow>
@@ -45,7 +47,7 @@ const ContactHero = () => {
                             <span className="block overflow-hidden pb-2">
                                 {t('hero.titleStart')}
                             </span>
-                            <span className="relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto before:origin-left before:animate-[drawLine_0.8s_ease-out_0.5s_both]" >
+                            <span className={`relative before:absolute before:inset-0 before:w-full before:h-1 before:bg-white before:translate-y-2 before:top-auto before:origin-left before:animate-[drawLine_0.8s_ease-out_0.5s_both] ${revealed ? "" : "before:[animation-play-state:paused]!"}`} >
                                 {t('hero.titleHighlight')}
                             </span>
                         </h1>
@@ -61,7 +63,7 @@ const ContactHero = () => {
             {/* Trust and Engineering Metrics Strip */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={revealed ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="relative border-t border-white/10 bg-primary/80 backdrop-blur-md"
             >
@@ -71,14 +73,13 @@ const ContactHero = () => {
                         return (
                             <div
                                 key={badge.label}
-                                className={`py-4 px-4 sm:px-6 flex items-center gap-3.5 ${i !== 0 ? 'border-l border-white/10' : ''
-                                    }`}
+                                className={`py-4 px-3 sm:px-6 flex items-center gap-2.5 sm:gap-3.5 border-white/10 ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t md:border-t-0' : ''} ${i === 2 ? 'md:border-l' : ''}`}
                             >
                                 <div className="p-2 rounded-lg bg-white text-primary shrink-0">
                                     <Icon className="w-5 h-5" />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-xs sm:text-sm font-semibold text-white tracking-wide truncate">
+                                    <p className="text-xs sm:text-sm font-semibold text-white tracking-wide leading-snug sm:truncate">
                                         {badge.label}
                                     </p>
                                     <p className="text-[11px] text-slate-400 hidden sm:block">

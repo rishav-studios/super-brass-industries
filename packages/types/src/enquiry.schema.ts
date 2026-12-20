@@ -1,58 +1,79 @@
 import { z } from "zod";
-import { baseSchema, emailSchema, phoneNumberSchema } from "./base.schema";
 
-export const statusEnums = [
-    "NEW",
-    "ASSIGNED",
-    "IN_REVIEW",
-    "WAITING_ON_CLIENT",
-    "CLOSED_WON",
-    "CLOSED_LOST",
-    "REJECTED"
-]
+/*
+ * Contact requests (website enquiries / RFQs).
+ * Mirrors public.contact_requests in supabase/migrations — keep in sync.
+ */
 
-export const statusEnumSchema = z.enum(statusEnums);
+export const contactRequestStatuses = [
+    "new",
+    "in_review",
+    "awaiting_client",
+    "quote_sent",
+    "negotiating",
+    "won",
+    "lost",
+    "rejected",
+    "spam",
+] as const;
 
-export type Status = z.infer<typeof statusEnumSchema>;
+export const contactRequestStatusSchema = z.enum(contactRequestStatuses);
+export type ContactRequestStatus = z.infer<typeof contactRequestStatusSchema>;
 
-export const quoteRequestSchema = baseSchema.extend({
-    first_name: z.string().min(1, "First name is required"),
-    last_name: z.string().min(1, "Last name is required"),
-    company_name: z.string().nullable().optional(),
-    email: emailSchema,
-    phone: phoneNumberSchema,
-    message: z.string().min(1, "Message is required"),
-    drawing_url: z.url().nullable().optional(),
-    status: statusEnumSchema,
+/** Display metadata for the admin panel. `open` = still needs work. */
+export const CONTACT_REQUEST_STATUS_META: Record<
+    ContactRequestStatus,
+    { label: string; description: string; open: boolean }
+> = {
+    new: { label: "New", description: "Just arrived, nobody has looked yet", open: true },
+    in_review: { label: "In review", description: "Engineering is checking the drawing / requirements", open: true },
+    awaiting_client: { label: "Awaiting client", description: "We asked the client for more information", open: true },
+    quote_sent: { label: "Quote sent", description: "Quotation sent, waiting for the client's decision", open: true },
+    negotiating: { label: "Negotiating", description: "Discussing price, quantity or terms", open: true },
+    won: { label: "Won", description: "Order confirmed", open: false },
+    lost: { label: "Lost on quotation", description: "Price, lead time, or the client went elsewhere", open: false },
+    rejected: { label: "Rejected", description: "We declined (not feasible / out of scope)", open: false },
+    spam: { label: "Spam", description: "Junk submission", open: false },
+};
+
+export const contactRequestPriorities = ["low", "normal", "high", "urgent"] as const;
+export const contactRequestPrioritySchema = z.enum(contactRequestPriorities);
+export type ContactRequestPriority = z.infer<typeof contactRequestPrioritySchema>;
+
+export const contactRequestSchema = z.object({
+    id: z.uuid(),
+    reference_id: z.string(),
+    name: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    company_name: z.string().nullable(),
+    subject: z.string(),
+    message: z.string(),
+    attachment_path: z.string().nullable(),
+    attachment_name: z.string().nullable(),
+    attachment_size: z.number().nullable(),
+    attachment_type: z.string().nullable(),
+    status: contactRequestStatusSchema,
+    priority: contactRequestPrioritySchema,
+    closed_reason: z.string().nullable(),
+    internal_notes: z.string().nullable(),
+    status_changed_at: z.string(),
+    locale: z.string().nullable(),
+    source_page: z.string().nullable(),
+    notified_at: z.string().nullable(),
+    notify_error: z.string().nullable(),
+    created_at: z.string(),
+    updated_at: z.string(),
 });
 
-export type QuoteRequest = z.infer<typeof quoteRequestSchema>;
+export type ContactRequest = z.infer<typeof contactRequestSchema>;
 
-export const createQuoteRequestSchema = quoteRequestSchema.omit({
-    id: true,
-    created_at: true
-})
-export type CreateQuoteRequest = z.infer<typeof createQuoteRequestSchema>
-
-export const enquirySchema = baseSchema.extend({
-    first_name: z.string().min(1, "First name is required"),
-    last_name: z.string().min(1, "Last name is required"),
-    company_name: z.string().nullable().optional(),
-    email: emailSchema,
-    phone: phoneNumberSchema,
-    message: z.string().min(1, "Message is required"),
-    status: statusEnumSchema,
+/** The only fields the admin can change (enforced by column grants in the DB). */
+export const updateContactRequestSchema = z.object({
+    status: contactRequestStatusSchema.optional(),
+    priority: contactRequestPrioritySchema.optional(),
+    closed_reason: z.string().max(500).nullable().optional(),
+    internal_notes: z.string().max(5000).nullable().optional(),
 });
 
-export type Enquiry = z.infer<typeof enquirySchema>;
-
-// Alias for convenience/safety to avoid typo issues
-export const inquirySchema = enquirySchema;
-export type Inquiry = Enquiry;
-
-export const createInquirySchema = enquirySchema.omit({
-    id: true,
-    created_at: true
-})
-
-export type CreateInquiry = z.infer<typeof createInquirySchema>
+export type UpdateContactRequest = z.infer<typeof updateContactRequestSchema>;

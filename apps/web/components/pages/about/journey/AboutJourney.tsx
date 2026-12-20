@@ -2,6 +2,7 @@
 
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import BackgroundNoise from "@/components/shared/BackgroundNoise";
 import { EyeBrow } from "@/components/shared/SectionHeader";
@@ -29,6 +30,7 @@ const MobileJourney = ({
     journey: JourneyItem[];
     t: ReturnType<typeof useTranslations>;
 }) => {
+    const revealed = useIntroRevealed();
     return (
         <Section className="relative bg-primary overflow-hidden lg:hidden">
             <BackgroundNoise />
@@ -46,7 +48,7 @@ const MobileJourney = ({
                     <motion.div
                         className="absolute left-1.75 top-0 bottom-0 w-px bg-amber-300/30 origin-top"
                         initial={{ scaleY: 0 }}
-                        whileInView={{ scaleY: 1 }}
+                        whileInView={revealed ? { scaleY: 1 } : undefined}
                         viewport={{ once: true, amount: 0.05 }}
                         transition={{ duration: 1.5, ease: "easeOut" }}
                     />

@@ -57,7 +57,7 @@ export default function FloatingActions() {
 
                         {/* WhatsApp Button (Bottom-most in bottom left) */}
                         <a
-                            href="https://wa.me/918141100249?text=Hello%20Super%20Brass%20Industries%2C%20I%20would%20like%20to%20inquire%20about%20your%20products."
+                            href="https://wa.me/8320776463?text=Hello%20Super%20Brass%20Industries%2C%20I%20would%20like%20to%20inquire%20about%20your%20products."
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Chat on WhatsApp"

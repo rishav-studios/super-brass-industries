@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/layout/Container";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { icons } from "@super/ui";
@@ -10,6 +11,7 @@ import Image from "next/image";
 
 const HomeAbout = () => {
     const t = useTranslations("HomeAbout");
+    const revealed = useIntroRevealed();
 
     return (
         <Section className="bg-[#fbfcff] py-20 lg:py-32 border-t border-slate-200/80">
@@ -17,7 +19,7 @@ const HomeAbout = () => {
                 {/* ── Section Header ── */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-slate-200/80">
                     <div className="max-w-2xl">
-                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={revealed ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.6, delay: 0.1 }}>
                             <EyeBrow>{t('eyebrow')}</EyeBrow>
                         </motion.div>
                         <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.12]">

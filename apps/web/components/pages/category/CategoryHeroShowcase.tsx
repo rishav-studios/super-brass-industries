@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/layout/Container";
+import { useIntroRevealed } from "@/components/layout/intro/introState";
 import { EyeBrowSimple } from "@/components/shared/SectionHeader";
 import { DetailedCategory } from "@/constants/category-details";
 import { cn } from "@super/ui/lib/utils";
@@ -24,6 +25,7 @@ type DetailTab = "specs" | "configurations" | "highlights";
 
 export default function CategoryHeroShowcase({ category, categoryName }: CategoryHeroShowcaseProps) {
     const [activeTab, setActiveTab] = useState<DetailTab>("specs");
+    const revealed = useIntroRevealed();
     const specs = category.specifications;
     const displayName = categoryName ?? category.shortTitle;
 
@@ -69,7 +71,7 @@ export default function CategoryHeroShowcase({ category, categoryName }: Categor
                     {/* LEFT COLUMN: Visual Product Showcase & Direct Actions */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        animate={revealed ? { opacity: 1, y: 0 } : undefined}
                         transition={{ duration: 0.5 }}
                         className="lg:col-span-5 flex flex-col gap-4 lg:sticky lg:top-28"
                     >
@@ -135,7 +137,7 @@ export default function CategoryHeroShowcase({ category, categoryName }: Categor
                     {/* RIGHT COLUMN: Executive Intro, Quick Metrics & Interactive Tabbed Details */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        animate={revealed ? { opacity: 1, y: 0 } : undefined}
                         transition={{ duration: 0.5, delay: 0.1 }}
                         className="lg:col-span-7 flex flex-col"
                     >
@@ -150,7 +152,7 @@ export default function CategoryHeroShowcase({ category, categoryName }: Categor
                         </p>
 
                         {/* Promoted Quick-Glance Ordering Metrics */}
-                        <div className="grid grid-cols-3 gap-3 mt-5">
+                        <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-5 [&>div]:px-2.5 sm:[&>div]:px-3.5 [&>div]:min-w-0 [&>div>span]:wrap-break-word">
                             <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-3">
                                 <span className="block text-[10px] uppercase tracking-wider font-bold text-slate-400">
                                     MOQ
@@ -195,7 +197,7 @@ export default function CategoryHeroShowcase({ category, categoryName }: Categor
                                             aria-selected={isActive}
                                             onClick={() => setActiveTab(tab.id)}
                                             className={cn(
-                                                "flex-1 min-w-32.5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer",
+                                                "flex-1 min-w-28 sm:min-w-32.5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer",
                                                 isActive
                                                     ? "bg-[#1a2845] text-white shadow-sm"
                                                     : "text-slate-600 hover:text-[#1a2845] hover:bg-white/70"

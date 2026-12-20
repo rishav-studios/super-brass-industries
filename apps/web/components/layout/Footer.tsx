@@ -3,7 +3,7 @@
 import { CATEGORIES } from "@/constants/categories";
 import { cn } from "@super/ui/lib/utils";
 import { useTranslations } from "next-intl";
-import { ReactNode } from "react";
+import { ReactNode, useSyncExternalStore } from "react";
 import Fade from "../animations/Fade";
 import { CustomLink } from "../shared/clickables/CustomLink";
 import Container from "./Container";
@@ -42,6 +42,42 @@ const FOOTER_LINKS = {
             label: "LinkedIn", href: "/linkedin"
         },
     ]
+};
+
+// India office hours are 8:30 am – 8:00 pm IST (UTC+5:30), i.e. 03:00–14:30 UTC.
+// The other regions are derived from those instants so daylight saving is handled.
+const OFFICE_HOURS_UTC = { open: [3, 0], close: [14, 30] } as const;
+
+const OFFICE_TIME_ZONES = [
+    { labelKey: "indiaTime", timeZone: "Asia/Kolkata" },
+    { labelKey: "europeTime", timeZone: "Europe/Berlin" },
+    { labelKey: "usaEastTime", timeZone: "America/New_York" },
+    { labelKey: "usaWestTime", timeZone: "America/Los_Angeles" },
+] as const;
+
+// Fixed winter date for the server render, so SSR and hydration always agree.
+const STANDARD_TIME_REFERENCE = new Date(Date.UTC(2026, 0, 15));
+
+const formatOfficeHours = (timeZone: string, day: Date) => {
+    const format = new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true });
+    const at = ([hours, minutes]: readonly [number, number]) =>
+        format
+            .format(new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), hours, minutes)))
+            .replace(/\s/g, " ")
+            .toLowerCase();
+    return `${at(OFFICE_HOURS_UTC.open)} - ${at(OFFICE_HOURS_UTC.close)}`;
+};
+
+const subscribeNoop = () => () => {};
+
+const OfficeHours = ({ timeZone }: { timeZone: string }) => {
+    // Server snapshot uses standard time; the client re-renders with today's offset (e.g. summer time).
+    const hours = useSyncExternalStore(
+        subscribeNoop,
+        () => formatOfficeHours(timeZone, new Date()),
+        () => formatOfficeHours(timeZone, STANDARD_TIME_REFERENCE),
+    );
+    return <div className="text-slate-700 font-medium">{hours}</div>;
 };
 
 const Heading = ({ children }: { children: ReactNode }) => {
@@ -156,11 +192,14 @@ const Footer = () => {
                     <Fade delay={0.3} className="lg:col-span-3">
                         <Heading>{t('contactUs')}</Heading>
                         <div className="space-y-4 text-slate-600 font-medium  ">
-                            <CustomLink className="leading-relaxed w-max">
+                            <CustomLink href="" className="leading-relaxed w-max">
                                 Jamnagar, Gujarat, India
                             </CustomLink>
                             <CustomLink target="_blank" href="mailto:info@superbrassindustries.com" className="w-max">
                                 info@superbrassindustries.com
+                            </CustomLink>
+                            <CustomLink target="_blank" href="mailto:sales@superbrassindustries.com" className="w-max">
+                                sales@superbrassindustries.com
                             </CustomLink>
                             <CustomLink target="_blank" href="tel:+91832077463" className="w-max" >
                                 +91 8320776463
@@ -179,22 +218,12 @@ const Footer = () => {
                     <div className="bg-[#f8f9fc] rounded-2xl p-8 lg:p-10 border border-slate-100">
                         <h4 className="font-heading font-semibold text-[#1a2845] text-lg mb-6">{t('globalAvailability')}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                            <div className="space-y-1">
-                                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">{t('indiaTime')}</div>
-                                <div className="text-slate-700 font-medium">8:00 am - 8:00 pm</div>
-                            </div>
-                            <div className="space-y-1">
-                                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">{t('europeTime')}</div>
-                                <div className="text-slate-700 font-medium">3:30 am - 3:30 pm</div>
-                            </div>
-                            <div className="space-y-1">
-                                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">{t('usaEastTime')}</div>
-                                <div className="text-slate-700 font-medium">9:30 am - 9:30 pm</div>
-                            </div>
-                            <div className="space-y-1">
-                                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">{t('usaWestTime')}</div>
-                                <div className="text-slate-700 font-medium">6:30 am - 6:30 pm</div>
-                            </div>
+                            {OFFICE_TIME_ZONES.map(({ labelKey, timeZone }) => (
+                                <div key={timeZone} className="space-y-1">
+                                    <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">{t(labelKey)}</div>
+                                    <OfficeHours timeZone={timeZone} />
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </Fade>

@@ -2,11 +2,12 @@
 
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
+import { useIntroRevealed, useRevealInView } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import { CustomLink } from "@/components/shared/clickables/CustomLink";
 import { EyeBrow } from "@/components/shared/SectionHeader";
 import { icons } from "@super/ui";
-import { animate, Easing, motion, useInView } from "motion/react";
+import { animate, Easing, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
@@ -20,7 +21,7 @@ type CounterProps = {
 
 export const Counter = ({ value, suffix = '', className = '' }: CounterProps) => {
     const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: '-40px' });
+    const inView = useRevealInView(ref, { once: true, margin: '-40px' });
     const [display, setDisplay] = useState(0);
 
     useEffect(() => {
@@ -43,6 +44,7 @@ export const Counter = ({ value, suffix = '', className = '' }: CounterProps) =>
 
 const HomeStatistics = () => {
     const t = useTranslations('HomeStatistics');
+    const revealed = useIntroRevealed();
 
     const STAT_STORY = [
         { chapter: t('story.ch1Title'), desc: t('story.ch1Desc') },
@@ -90,7 +92,7 @@ const HomeStatistics = () => {
                     <motion.div
                         className="absolute z-10 inset-0 top-1.75 h-px bg-linear-to-r from-white via-white/25 to-transparent origin-left"
                         initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1, }}
+                        whileInView={revealed ? { scaleX: 1 } : undefined}
                         viewport={{ amount: 0.1 }}
                         transition={{ duration: 1.6, ease: EASE }}
                         style={{ width: '100%' }}
@@ -105,8 +107,8 @@ const HomeStatistics = () => {
                                         <motion.span
                                             className="relative flex h-3.75 w-3.75 items-center justify-center"
                                             initial={{ scale: 0 }}
-                                            whileInView={{ scale: 1 }}
-                                            viewport={{ once: true, margin: '-80px' }}
+                                            whileInView={revealed ? { scale: 1 } : undefined}
+                                            viewport={{ once: true, margin: '-80px 0px' }}
                                             transition={{ duration: 0.5, delay: 0.3 + i * 0.15, ease: EASE }}
                                         >
                                             <span className="absolute h-3.75 w-3.75 rounded-full bg-amber-300/25 group-hover:bg-amber-300/40 transition-colors" />

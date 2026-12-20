@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, useInView } from "motion/react"
+import { useRevealInView } from "@/components/layout/intro/introState"
+import { motion } from "motion/react"
 import { PropsWithChildren, useRef } from "react"
 
 type FadeProps = PropsWithChildren<{
@@ -12,7 +13,8 @@ type FadeProps = PropsWithChildren<{
 }>
 const Fade = ({ children, className = "", duration = 1, delay = 0, threshold = 0.2, once = true }: FadeProps) => {
     const ref = useRef(null)
-    const isInView = useInView(ref, { once, amount: threshold })
+    // Waits for the first-load intro to lift, so on-screen content fades in as it is revealed.
+    const isInView = useRevealInView(ref, { once, amount: threshold })
     return (
         <motion.div
             ref={ref}

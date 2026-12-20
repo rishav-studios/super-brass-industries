@@ -411,11 +411,12 @@ export default function InteractiveGlobe({ highlightedCountries, className, sele
         renderer.domElement.addEventListener('pointercancel', onPointerUp);
         renderer.domElement.addEventListener('contextmenu', onContextMenu);
 
-        // Touch: prevent default to avoid pull-to-refresh / scroll interference
-        const onTouchStart = (e: TouchEvent) => {
-            if (e.touches.length === 1) e.preventDefault();
-        };
-        renderer.domElement.addEventListener('touchstart', onTouchStart, { passive: false });
+        // Touch: let the browser keep vertical panning (page scroll) while
+        // horizontal drags still rotate the globe. Blocking touchstart here
+        // would trap phone users on this full-width canvas.
+        renderer.domElement.style.touchAction = 'pan-y';
+        const onTouchStart = () => { };
+        renderer.domElement.addEventListener('touchstart', onTouchStart, { passive: true });
 
         // ---------------------------------------------------------------
         // Animation loop
@@ -463,6 +464,11 @@ export default function InteractiveGlobe({ highlightedCountries, className, sele
             const h = container.clientHeight;
 
             camera.aspect = w / h;
+
+            // On narrow (portrait) canvases the fixed camera distance makes the
+            // globe several times wider than the screen. Pull the camera back so
+            // the globe is at most ~1.6x the canvas width (desktop is unaffected).
+            camera.position.z = Math.max(264, 302 / camera.aspect);
 
             // The magic line: Tell the camera the "virtual" screen is twice as wide (w * 2),
             // but we only want to draw the left half of it (offset X = 0, width = w).

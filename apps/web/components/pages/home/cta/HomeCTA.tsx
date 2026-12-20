@@ -37,8 +37,8 @@ const HomeCTA = () => {
                         </CustomLink>
                     </Fade>
                 </div>
-                <div className="absolute top-0 right-0">
-                    <img src="sketch.png" alt="" className="scale-75 opacity-50" />
+                <div className="absolute top-0 right-0 hidden lg:block pointer-events-none" aria-hidden="true">
+                    <img src="/sketch.png" alt="" className="scale-75 opacity-50" />
                 </div>
             </Container>
         </Section>

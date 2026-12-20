@@ -84,3 +84,56 @@ export const POPULAR_SUBJECTS = [
   "Quality & Metrology Report Inquiry",
   "General Inquiry",
 ] as const;
+
+/* ─── API payloads ───────────────────────────────────────────────────────────
+ * Drawings are uploaded straight to Supabase Storage with a one-time signed
+ * URL (POST /api/contact/attachment), so the form itself is sent as JSON and
+ * only carries the uploaded file's metadata. This keeps large drawings working
+ * on hosts that cap request bodies (e.g. 4.5 MB on Vercel).
+ */
+
+const hasAcceptedExtension = (fileName: string) =>
+  ACCEPTED_FILE_EXTENSIONS.some((ext) => fileName.toLowerCase().endsWith(ext));
+
+/** Request for a signed upload URL. */
+export const attachmentUploadRequestSchema = z.object({
+  name: z
+    .string()
+    .min(1)
+    .max(200)
+    .refine(hasAcceptedExtension, { message: "Unsupported file format." }),
+  size: z
+    .number()
+    .int()
+    .positive()
+    .max(MAX_FILE_SIZE, { message: "File exceeds the 15MB maximum size limit." }),
+  type: z.string().max(150).optional().default(""),
+});
+
+/** A file already uploaded to the contact-attachments bucket. */
+export const uploadedAttachmentSchema = attachmentUploadRequestSchema.extend({
+  path: z.string().regex(/^uploads\/[0-9a-f-]{36}\/[^/]{1,150}$/, { message: "Invalid attachment." }),
+});
+
+export type UploadedAttachment = z.infer<typeof uploadedAttachmentSchema>;
+
+/** Spam traps sent with every request; real users never touch these. */
+export const spamTrapSchema = z.object({
+  /** Honeypot: a hidden input only bots fill in. */
+  website: z.string().max(500).optional().default(""),
+  /** When the form was rendered (ms since epoch), to catch instant bot posts. */
+  started_at: z.number().int().optional(),
+});
+
+/** JSON body of POST /api/contact. */
+export const contactSubmissionSchema = contactFormSchema
+  .omit({ attachment: true })
+  .extend({
+    company_name: z.string().max(200).optional(),
+    attachment: uploadedAttachmentSchema.nullable().optional(),
+    locale: z.string().max(10).optional(),
+    source_page: z.string().max(300).optional(),
+  })
+  .extend(spamTrapSchema.shape);
+
+export type ContactSubmission = z.infer<typeof contactSubmissionSchema>;

@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, useInView } from "motion/react"
+import { useRevealInView } from "@/components/layout/intro/introState"
+import { motion } from "motion/react"
 import Image, { ImageProps } from "next/image"
 import { useRef } from "react"
 
@@ -26,8 +27,8 @@ export default function ImageReveal({
 }: ImageRevealProps) {
     const ref = useRef<HTMLDivElement>(null)
 
-    // Trigger when 10% (0.1) of the component enters the viewport
-    const isInView = useInView(ref, { once, amount: 0.1 })
+    // Trigger when 10% (0.1) of the component enters the viewport (and the first-load intro has lifted)
+    const isInView = useRevealInView(ref, { once, amount: 0.1 })
 
     return (
         <div

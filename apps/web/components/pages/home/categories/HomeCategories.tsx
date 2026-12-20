@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { icons } from "@super/ui";
 import { motion, MotionValue, useScroll, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const HomeCategories = () => {
@@ -61,10 +62,12 @@ const HomeCategories = () => {
             : "400vh";
 
     return (
+        <>
+        <MobileCategoryStack />
         <section
             ref={containerRef}
             style={{ height: sectionHeight }}
-            className="relative bg-[#f8f9fc] border-t border-slate-200 py-16 lg:py-24"
+            className="relative hidden sm:block bg-[#f8f9fc] border-t border-slate-200 py-16 lg:py-24"
             data-testid="categories-section"
         >
             {/* Sticky Viewport Wrap */}
@@ -135,7 +138,7 @@ const HomeCategories = () => {
                                         {/* Catalog Serial Number Badge */}
                                         <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
                                             <span className="font-mono text-xs font-bold text-slate-700 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-2xs border border-slate-200/80">
-                                                {String(i + 1).padStart(2, "0")} // {String(CATEGORIES.length).padStart(2, "0")}
+                                                {String(i + 1).padStart(2, "0")}{" // "}{String(CATEGORIES.length).padStart(2, "0")}
                                             </span>
                                         </div>
 
@@ -186,6 +189,116 @@ const HomeCategories = () => {
                 </Container>
             </div>
         </section>
+        </>
+    );
+};
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Mobile (< sm): sticky card stack.
+ * Each card sticks a little lower than the previous one, so the next card
+ * slides up over it and the edges of the cards underneath peek out like a
+ * deck. Cards already in the deck shrink slightly as the stack grows.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+const STACK_TOP_REM = 5.5;   // clears the fixed navbar
+const STACK_PEEK_REM = 0.75; // visible edge of each card underneath
+
+const MobileCategoryStack = () => {
+    const t = useTranslations("HomeCategories");
+    const stackRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: stackRef,
+        offset: ["start start", "end end"],
+    });
+
+    return (
+        <section
+            className="sm:hidden relative bg-[#f8f9fc] border-t border-slate-200 pt-16 pb-20"
+            data-testid="categories-section-mobile"
+        >
+            <Container>
+                <div className="pb-6 mb-8 border-b border-slate-200/80">
+                    <EyeBrow>product categories</EyeBrow>
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#1a2845] leading-[1.15]">
+                        {t("heading")}
+                    </h2>
+                    <p className="mt-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                        {String(CATEGORIES.length).padStart(2, "0")} categories • ISO 9001:2015 certified
+                    </p>
+                </div>
+
+                <div ref={stackRef} className="flex flex-col gap-6">
+                    {CATEGORIES.map((cat, i) => (
+                        <StackCard
+                            key={cat.slug}
+                            cat={cat}
+                            index={i}
+                            progress={scrollYProgress}
+                            viewDetails={t("viewDetails")}
+                        />
+                    ))}
+                </div>
+            </Container>
+        </section>
+    );
+};
+
+type StackCardProps = {
+    cat: Category;
+    index: number;
+    progress: MotionValue<number>;
+    viewDetails: string;
+};
+
+const StackCard = ({ cat, index, progress, viewDetails }: StackCardProps) => {
+    const total = CATEGORIES.length;
+    // Cards further down the deck end up slightly smaller.
+    const targetScale = 1 - (total - 1 - index) * 0.03;
+    const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
+
+    return (
+        <div
+            className="sticky"
+            style={{ top: `${STACK_TOP_REM + index * STACK_PEEK_REM}rem`, zIndex: index + 1 }}
+        >
+            <motion.div style={{ scale, transformOrigin: "top center" }}>
+                <Link
+                    href={`/categories/${cat.slug}`}
+                    className="group flex flex-col h-[min(28rem,64svh)] bg-white rounded-lg border border-black/10 shadow-[0_-8px_30px_-12px_rgba(26,40,69,0.25)] overflow-hidden"
+                    data-testid={`category-stack-card-${cat.slug}`}
+                >
+                    <div className="relative flex-1 min-h-0 overflow-hidden bg-linear-to-b from-slate-50 to-slate-100">
+                        <span className="absolute top-4 left-4 z-10 font-mono text-xs font-bold text-slate-700 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-2xs border border-slate-200/80">
+                            {String(index + 1).padStart(2, "0")}{" // "}{String(total).padStart(2, "0")}
+                        </span>
+                        <Image
+                            src={cat.image}
+                            alt={cat.title}
+                            fill
+                            sizes="90vw"
+                            className="object-cover"
+                        />
+                    </div>
+
+                    <div className="p-5 bg-slate-50 shrink-0">
+                        <h3 className="font-heading text-xl font-bold text-slate-900 leading-snug line-clamp-1">
+                            {cat.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs text-slate-500 leading-relaxed line-clamp-2">
+                            {cat.description}
+                        </p>
+                        <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[#1a2845]">
+                                {viewDetails}
+                            </span>
+                            <span className="w-9 h-9 rounded-full bg-[#1a2845] text-white flex items-center justify-center">
+                                <icons.arrowRight className="w-4 h-4" />
+                            </span>
+                        </div>
+                    </div>
+                </Link>
+            </motion.div>
+        </div>
     );
 };
 

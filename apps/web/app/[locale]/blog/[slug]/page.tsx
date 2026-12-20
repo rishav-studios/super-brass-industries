@@ -139,7 +139,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
             {/* Article Reading Canvas */}
             <section className="py-12 lg:py-18 pt-0!">
-                <div className="relative aspect-video flex h-150 w-full mb-10">
+                <div className="relative w-full h-56 sm:h-96 lg:h-150 mb-8 sm:mb-10">
                     <Image
                         src={post.image}
                         alt={post.title}
@@ -203,7 +203,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             <section className="pb-16 lg:pb-24">
                 <Container>
                     <div className="pt-12 border-t border-slate-200">
-                        <div className="flex items-center justify-between mb-8">
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
                             <h2 className="font-heading text-2xl font-bold text-[#1a2845]">
                                 More Technical Insights
                             </h2>

@@ -2,11 +2,12 @@
 
 import Fade from "@/components/animations/Fade";
 import Container from "@/components/layout/Container";
+import { useRevealInView } from "@/components/layout/intro/introState";
 import Section from "@/components/layout/Section";
 import { Arrow, CustomLink } from "@/components/shared/clickables/CustomLink";
 import ImageReveal from "@/components/shared/ImageReveal";
 import { EyeBrow } from "@/components/shared/SectionHeader";
-import { motion, useInView } from "motion/react";
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
@@ -28,7 +29,7 @@ const AboutIntro = () => {
         : t("intro.p2");
     const cta = t.has("intro.cta" as any) ? t("intro.cta" as any) : "Explore Categories";
     const headingRef = useRef(null)
-    const isHeadingInView = useInView(headingRef, { once: true, amount: 0.5 })
+    const isHeadingInView = useRevealInView(headingRef, { once: true, amount: 0.5 })
     return (
         <Section className="relative bg-[#f8f9fc] py-20 lg:py-28">
             <Container>
@@ -62,7 +63,7 @@ const AboutIntro = () => {
                     <div className="lg:col-span-1 flex flex-col justify-between gap-6">
                         <Fade delay={0.15} className="relative aspect-3/4 w-full overflow-hidden bg-slate-200/70">
                             <ImageReveal
-                                src="/about-parts.png"
+                                src="/left.webp"
                                 alt="Precision brass components"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 25vw"
@@ -99,7 +100,7 @@ const AboutIntro = () => {
                     <div className="lg:col-span-1 flex flex-col justify-between gap-8">
                         <Fade delay={0.25} className="relative aspect-4/3 w-full overflow-hidden bg-slate-200/70">
                             <ImageReveal
-                                src="/sectors/automobile.png"
+                                src="/right.webp"
                                 alt="Automotive and industrial brass applications"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 25vw"

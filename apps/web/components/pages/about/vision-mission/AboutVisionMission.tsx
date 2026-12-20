@@ -46,7 +46,7 @@ const AboutVisionMission = () => {
                                 </p>
                             </div>
 
-                            <div className="pt-6 mt-8 border-t border-white/15 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-300">
+                            <div className="pt-6 mt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] font-mono uppercase tracking-wider text-slate-300">
                                 <span>Made in Jamnagar</span>
                                 <span>Global OEM Standard</span>
                             </div>
@@ -96,7 +96,7 @@ const AboutVisionMission = () => {
                                 </p>
                             </div>
 
-                            <div className="pt-6 mt-8 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                            <div className="pt-6 mt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] font-mono uppercase tracking-wider text-slate-500">
                                 <span>Zero-Defect Machining</span>
                                 <span>Continuous Investment</span>
                             </div>

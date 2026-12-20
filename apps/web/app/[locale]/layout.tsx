@@ -1,5 +1,6 @@
 import { PageTransitionOverlay } from "@/components/animations/transitions/PageTransitionOverlay";
 import Footer from "@/components/layout/Footer";
+import IntroLoader from "@/components/layout/intro/IntroLoader";
 import Navbar from "@/components/layout/Navbar";
 import LenisProvider from "@/components/providers/LenisProvider";
 import { PageTransitionProvider } from "@/components/providers/PageTransitionProvider";
@@ -16,7 +17,7 @@ import { routing } from "@/i18n/routing";
 import { Toaster } from "@super/ui/components/shadcn/sonner";
 import { TooltipProvider } from "@super/ui/components/shadcn/tooltip";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ViewTransitions } from "next-view-transitions";
 import { notFound } from "next/navigation";
@@ -94,7 +95,7 @@ export default async function LocaleLayout({
     const { locale } = await params;
 
     // Ensure that the incoming `locale` is valid
-    if (!routing.locales.includes(locale as any)) {
+    if (!hasLocale(routing.locales, locale)) {
         notFound();
     }
 
@@ -108,30 +109,10 @@ export default async function LocaleLayout({
                 <ViewTransitions>
                     <PageTransitionProvider>
                         <LenisProvider>
+                            <IntroLoader />
                             <PageTransitionOverlay />
                             <Toaster position="top-right" richColors />
-                            <Navbar facilityCategories={[
-                                {
-                                    display_name: "Manufacturing Facility",
-                                    id: "123d",
-                                    name: "Manufacturing Facility",
-                                    slug: "manufacturing",
-                                    seo_metadata: {
-                                        meta_title: "",
-                                        meta_description: "",
-                                    },
-                                },
-                                {
-                                    display_name: "Testing Facility",
-                                    id: "123f",
-                                    name: "Testing Facility",
-                                    slug: "testing",
-                                    seo_metadata: {
-                                        meta_title: "",
-                                        meta_description: "",
-                                    },
-                                }
-                            ]} />
+                            <Navbar />
                             <div>
                                 {children}
                             </div>

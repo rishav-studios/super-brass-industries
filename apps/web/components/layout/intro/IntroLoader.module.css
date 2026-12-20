@@ -1,0 +1,209 @@
+/*
+ * First-load intro (see IntroLoader.tsx).
+ *
+ * Everything is plain CSS so it starts on the first paint, before any JavaScript loads.
+ * Timeline (seconds):
+ *   0.00 – 0.93  the two halves of the S symbol slide together along their diagonal seam
+ *   0.90 – 1.75  a brass cutter sweeps out of the symbol revealing the wordmark,
+ *                while the logo glides from "symbol centred" to "logo centred"
+ *   1.65 – 2.40  a brass glint passes over the whole logo
+ * Then the white panel lifts away. The exit is scheduled at --exit-at as a fallback so the
+ * page can never get stuck behind the loader; once hydrated, IntroLoader.tsx skips that delay
+ * and starts the exit as soon as the logo animation has finished.
+ *
+ * On SVG elements, px values are viewBox units (the logo's viewBox is 4225 x 922).
+ */
+
+.root {
+  --exit-at: 5s;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  pointer-events: auto;
+  will-change: transform;
+  animation: lift 0.95s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--exit-at) + 0.08s) both;
+}
+
+/* Curved trailing edge hanging below the panel; it bows out as the panel lifts. */
+.edge {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 14vh;
+  background: #fff;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: edge 0.95s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--exit-at) + 0.08s) both;
+}
+
+.logoWrap {
+  width: min(76vw, 34rem);
+  animation: logoOut 0.7s cubic-bezier(0.5, 0, 0.75, 0) var(--exit-at) both;
+}
+
+/* Starts with the S symbol centred on screen (it sits 36.2% left of the logo's centre). */
+.slide {
+  animation: recentre 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Offsets follow the seam between the halves (direction 0.597, -0.802), so they glide past
+   each other without ever overlapping. */
+.markTop {
+  animation: markTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.markBottom {
+  animation: markBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.13s both;
+}
+
+/* White cover over the wordmark with the cutter line on its leading edge; the resting state
+   (also used for reduced motion) is fully swept past the logo. */
+.cutter {
+  transform: translateX(3100px);
+  animation: cut 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
+}
+
+.tool {
+  opacity: 0;
+  animation: tool 0.85s linear 0.9s both;
+}
+
+.glint {
+  transform: translateX(4700px);
+  animation: glint 0.75s cubic-bezier(0.45, 0, 0.55, 1) 1.65s both;
+}
+
+@keyframes markTop {
+  from {
+    opacity: 0;
+    transform: translate(227px, -305px);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes markBottom {
+  from {
+    opacity: 0;
+    transform: translate(-227px, 305px);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes recentre {
+  from {
+    transform: translateX(36.2%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes cut {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(3100px);
+  }
+}
+
+@keyframes tool {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes glint {
+  from {
+    transform: translateX(-560px);
+  }
+  to {
+    transform: translateX(4700px);
+  }
+}
+
+@keyframes logoOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10vh);
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(calc(-100% - 14vh));
+  }
+}
+
+@keyframes edge {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .markTop,
+  .markBottom,
+  .cutter,
+  .tool,
+  .glint,
+  .logoWrap {
+    animation: none;
+  }
+
+  .edge {
+    display: none;
+  }
+
+  .panel {
+    animation: fade 0.4s ease calc(var(--exit-at) + 0.08s) both;
+  }
+}

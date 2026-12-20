@@ -71,7 +71,7 @@ const HomeIndustries = () => {
 
                 {/* Content overlay */}
                 <Container className="relative h-full flex flex-col justify-between py-24 lg:py-28">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start sm:items-center justify-between gap-4">
                         <div className="">
 
                             <EyeBrow light className="backdrop-blur">{t('eyebrow')}</EyeBrow>
@@ -80,7 +80,7 @@ const HomeIndustries = () => {
                             </h2>
 
                         </div>
-                        <div className="font-heading text-sm font-bold text-white/70 tracking-[0.2em]">
+                        <div className="shrink-0 font-heading text-sm font-bold text-white/70 tracking-[0.2em]">
                             {String(active + 1).padStart(2, '0')} / {String(INDUSTRIES_DEFS.length).padStart(2, '0')}
                         </div>
                     </div>
@@ -116,7 +116,7 @@ const HomeIndustries = () => {
                                     transition={{ duration: 0.5, ease: EASE }}
                                     data-testid="industry-active-card"
                                 >
-                                    <span className="font-heading text-7xl lg:text-8xl font-bold text-transparent" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.35)' }}>
+                                    <span className="font-heading text-6xl sm:text-7xl lg:text-8xl font-bold text-transparent" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.35)' }}>
                                         {String(active + 1).padStart(2, '0')}
                                     </span>
                                     <h3 className="mt-2 font-heading text-4xl lg:text-6xl font-bold tracking-tight text-white leading-[1.02]">

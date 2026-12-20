@@ -13,7 +13,7 @@ interface CategoryBreadcrumbsProps {
 
 export default function CategoryBreadcrumbs({ currentSlug, currentTitle }: CategoryBreadcrumbsProps) {
     return (
-        <div className="w-full bg-primary border-b border-slate-200/80 pt-48 pb-4 md:pt-56">
+        <div className="w-full bg-primary border-b border-slate-200/80 pt-28 pb-4 sm:pt-36 md:pt-56">
             <Container>
                 {/* Breadcrumbs Row */}
                 <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-2 text-xs md:text-sm text-slate-200 mb-4">

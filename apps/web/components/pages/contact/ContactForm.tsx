@@ -6,6 +6,7 @@ import {
     POPULAR_SUBJECTS,
 } from "@/lib/schemas/contact.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { createBrowserSupabaseClient } from "@super/supabase/client";
 import { Button } from "@super/ui/components/shadcn/button";
 import {
     Field,
@@ -33,8 +34,8 @@ import {
     X,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { DragEvent, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { DragEvent, useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 export default function ContactForm() {
@@ -45,6 +46,13 @@ export default function ContactForm() {
     const [isDragging, setIsDragging] = useState(false);
     const [copied, setCopied] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const locale = useLocale();
+    // Spam traps: a hidden honeypot input and the time the form was shown.
+    const honeypotRef = useRef<HTMLInputElement>(null);
+    const startedAtRef = useRef<number | null>(null);
+    useEffect(() => {
+        startedAtRef.current = Date.now();
+    }, []);
 
     const {
         control,
@@ -73,23 +81,52 @@ export default function ContactForm() {
     const onSubmit = async (data: ContactFormData) => {
         setIsSubmitting(true);
         try {
-            const formData = new FormData();
-            formData.append("name", data.name);
-            formData.append("email", data.email);
-            formData.append("contact", data.contact);
-            if (data.company_name) {
-                formData.append("company_name", data.company_name);
-            }
-            formData.append("subject", data.subject);
-            formData.append("message", data.message);
+            const spamTraps = {
+                website: honeypotRef.current?.value ?? "",
+                started_at: startedAtRef.current ?? undefined,
+            };
 
+            // 1. Upload the drawing straight to storage with a one-time signed URL.
+            let attachment = null;
             if (data.attachment && data.attachment instanceof File) {
-                formData.append("attachment", data.attachment);
+                const file = data.attachment;
+                const meta = { name: file.name, size: file.size, type: file.type };
+                const urlRes = await fetch("/api/contact/attachment", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ...meta, ...spamTraps }),
+                });
+                const urlData = await urlRes.json();
+                if (!urlRes.ok || !urlData.success) {
+                    throw new Error(urlData.message || "Could not upload the attached file.");
+                }
+
+                const { error: uploadError } = await createBrowserSupabaseClient()
+                    .storage.from("contact-attachments")
+                    .uploadToSignedUrl(urlData.path, urlData.token, file, {
+                        contentType: file.type || "application/octet-stream",
+                    });
+                if (uploadError) throw new Error("Could not upload the attached file. Please try again.");
+
+                attachment = { ...meta, path: urlData.path };
             }
 
+            // 2. Submit the enquiry.
             const response = await fetch("/api/contact", {
                 method: "POST",
-                body: formData,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: data.name,
+                    email: data.email,
+                    contact: data.contact,
+                    company_name: data.company_name || undefined,
+                    subject: data.subject,
+                    message: data.message,
+                    attachment,
+                    locale,
+                    source_page: window.location.pathname,
+                    ...spamTraps,
+                }),
             });
 
             const resData = await response.json();
@@ -101,9 +138,9 @@ export default function ContactForm() {
             setSubmittedRef(resData.referenceId || "SBI-RFQ-CONFIRMED");
             setIsSubmitted(true);
             toast.success("Inquiry sent successfully! Our engineering team will review it within 24 hours.");
-        } catch (error: any) {
+        } catch (error) {
             console.error("Submission error:", error);
-            toast.error(error.message || "Something went wrong. Please try again.");
+            toast.error(error instanceof Error && error.message ? error.message : "Something went wrong. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -116,6 +153,7 @@ export default function ContactForm() {
         }
         setIsSubmitted(false);
         setSubmittedRef(null);
+        startedAtRef.current = Date.now();
     };
 
     const copyReferenceId = () => {
@@ -209,6 +247,11 @@ export default function ContactForm() {
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)}>
+                {/* Honeypot: invisible to people, filled in by bots. */}
+                <div aria-hidden="true" className="absolute -left-2499.75 top-auto w-px h-px overflow-hidden">
+                    <label htmlFor="contact-website">Website</label>
+                    <input ref={honeypotRef} id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+                </div>
                 <FieldGroup className="gap-6">
                     {/* Row 1: Name & Business Email */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
