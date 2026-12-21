@@ -92,13 +92,13 @@ export default function ContactInfo() {
                         </div>
                         <div>
                             <span className="text-[11px] uppercase tracking-wider text-slate-400 block font-semibold">
-                                Official Quotation Desk
+                                Official Information Desk
                             </span>
                             <a
-                                href={`mailto:${t("info.directHotlines.rfqEmail")}`}
+                                href={`mailto:info@superbrassindustries.com`}
                                 className="text-sm sm:text-base font-bold text-primary hover:text-amber-600 transition-colors break-all"
                             >
-                                {t("info.directHotlines.rfqEmail")}
+                                info@superbrassindustries.com
                             </a>
                         </div>
                     </div>
@@ -106,17 +106,17 @@ export default function ContactInfo() {
                     {/* Plant Operations Phone */}
                     <div className="flex items-center gap-3 pt-2">
                         <div className="p-2 bg-slate-100 text-primary rounded-lg">
-                            <Building className="w-4 h-4" />
+                            <Mail className="w-4 h-4" />
                         </div>
                         <div>
                             <span className="text-[11px] uppercase tracking-wider text-slate-400 block font-semibold">
-                                {t("info.directHotlines.adminPhoneLabel")}
+                                Official Sales Desk
                             </span>
                             <a
-                                href={`tel:${t("info.directHotlines.adminPhone")}`}
-                                className="text-sm font-semibold text-slate-700 hover:text-primary transition-colors"
+                                href={`mailto:sales@superbrassindustries.com`}
+                                className="text-sm sm:text-base font-bold text-primary hover:text-amber-600 transition-colors break-all"
                             >
-                                {t("info.directHotlines.adminPhone")}
+                                sales@superbrassindustries.com
                             </a>
                         </div>
                     </div>

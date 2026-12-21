@@ -68,7 +68,7 @@ const formatOfficeHours = (timeZone: string, day: Date) => {
     return `${at(OFFICE_HOURS_UTC.open)} - ${at(OFFICE_HOURS_UTC.close)}`;
 };
 
-const subscribeNoop = () => () => {};
+const subscribeNoop = () => () => { };
 
 const OfficeHours = ({ timeZone }: { timeZone: string }) => {
     // Server snapshot uses standard time; the client re-renders with today's offset (e.g. summer time).
@@ -166,7 +166,7 @@ const Footer = () => {
                         <p className="text-slate-500 font-medium text-base leading-relaxed mb-8 max-w-sm">
                             {t('tagline')}
                         </p>
-                        <LinksList links={FOOTER_LINKS.socials} direction="horizontal" />
+                        {/* <LinksList links={FOOTER_LINKS.socials} direction="horizontal" /> */}
                     </Fade>
 
                     {/* Column 2: Company */}
