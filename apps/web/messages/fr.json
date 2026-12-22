@@ -41,7 +41,7 @@
     "ctaExplore": "Explorer les catégories",
     "badge1": "10 M+",
     "badge2": "18+",
-    "badge3": "±0,01",
+    "badge3": "±0.01",
     "badge4": "24 h",
     "stat1Label": "Composants / An",
     "stat2Label": "Pays exportateurs",
@@ -154,7 +154,7 @@
       "ch2Title": "Puis le monde a commencé à appeler",
       "ch2Desc": "Les fabricants et importateurs qui sont arrivés avec un dessin sont restés pour toute leur gamme de composants. La plupart de notre travail vient aujourd'hui de commandes répétées.",
       "ch3Title": "Le volume a rencontré la précision",
-      "ch3Desc": "Des millions de pièces par an, chacune maintenue à ±0,005 mm et inspectée lot par lot — car à cette échelle, la cohérence est le produit.",
+      "ch3Desc": "Des millions de pièces par an, chacune maintenue à ±0.01 mm et inspectée lot par lot — car à cette échelle, la cohérence est le produit.",
       "ch4Title": "Et la carte n'a cessé de s'étendre",
       "ch4Desc": "Nos composants quittent maintenant Jamnagar dans des emballages d'exportation à destination de l'Amérique du Nord, l'Europe, le Moyen-Orient et l'Océanie."
     },
@@ -174,7 +174,7 @@
       "oemTitle": "Fabricant OEM direct",
       "oemDesc": "Pas de négociants, pas d'intermédiaires. Les prix, les réponses et la responsabilité viennent directement du plancher de production à Jamnagar.",
       "precisionTitle": "Précision mesurable",
-      "precisionDesc": "Usinage CNC et traub maintenu à ±0,005 mm, vérifié avec des instruments calibrés et des rapports d'inspection documentés.",
+      "precisionDesc": "Usinage CNC et traub maintenu à ±0.01 mm, vérifié avec des instruments calibrés et des rapports d'inspection documentés.",
       "quotationTitle": "Devis en 24 heures",
       "quotationDesc": "Devis vérifiés par des ingénieurs avec tarification, délais et options matériaux livrés en un jour ouvrable.",
       "isoTitle": "Systèmes ISO 9001:2015",
@@ -315,7 +315,7 @@
       "badges": {
         "turnaround": "Réponse devis sous 24 h",
         "nda": "NDA et sécurité des plans",
-        "tolerance": "Tolérance ±0,005 mm",
+        "tolerance": "Tolérance ±0.01 mm",
         "exports": "18+ destinations d'export"
       }
     },

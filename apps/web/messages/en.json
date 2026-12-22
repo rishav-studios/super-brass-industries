@@ -154,7 +154,7 @@
       "ch2Title": "Then the world started calling",
       "ch2Desc": "Manufacturers and importers who arrived with one drawing stayed for their entire component range. Most of our work today comes from repeat orders.",
       "ch3Title": "Volume met precision",
-      "ch3Desc": "Millions of parts a year, each one held to ±0.005 mm and inspected batch by batch — because at this scale, consistency is the product.",
+      "ch3Desc": "Millions of parts a year, each one held to ±0.01 mm and inspected batch by batch — because at this scale, consistency is the product.",
       "ch4Title": "And the map kept growing",
       "ch4Desc": "Our components now leave Jamnagar in export-grade packaging bound for North America, Europe, the Middle East and Oceania."
     },
@@ -174,7 +174,7 @@
       "oemTitle": "OEM Factory-Direct",
       "oemDesc": "No traders, no middlemen. Prices, answers and accountability come straight from the production floor in Jamnagar.",
       "precisionTitle": "Precision You Can Measure",
-      "precisionDesc": "CNC and traub machining held to ±0.005 mm, verified with calibrated instruments and documented inspection reports.",
+      "precisionDesc": "CNC and traub machining held to ±0.01 mm, verified with calibrated instruments and documented inspection reports.",
       "quotationTitle": "24-Hour Quotations",
       "quotationDesc": "Engineering-reviewed quotes with pricing, lead time and material options delivered within one business day.",
       "isoTitle": "ISO 9001:2015 Systems",
@@ -315,7 +315,7 @@
       "badges": {
         "turnaround": "24h Quote Response",
         "nda": "NDA & Drawing Security",
-        "tolerance": "±0.005 mm Tolerance",
+        "tolerance": "±0.01 mm Tolerance",
         "exports": "18+ Export Destinations"
       }
     },

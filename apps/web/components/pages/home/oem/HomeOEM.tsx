@@ -37,7 +37,7 @@ const HomeOEM = () => {
     ]
 
     const STATS = [
-        { value: "±0.005", label: t('stats.tolerance') },
+        { value: "±0.01", label: t('stats.tolerance') },
         { value: "24 hrs", label: t('stats.quotation') },
     ]
 

@@ -41,7 +41,7 @@
     "ctaExplore": "Kategorien erkunden",
     "badge1": "10 Mio.+",
     "badge2": "18+",
-    "badge3": "±0,01",
+    "badge3": "±0.01",
     "badge4": "24 Std.",
     "stat1Label": "Komponenten / Jahr",
     "stat2Label": "Exportländer",
@@ -154,7 +154,7 @@
       "ch2Title": "Dann begann die Welt anzurufen",
       "ch2Desc": "Hersteller und Importeure, die mit einer Zeichnung kamen, blieben für ihr gesamtes Bauteilspektrum. Der Großteil unserer Arbeit kommt heute aus Nachfolgeaufträgen.",
       "ch3Title": "Volumen traf auf Präzision",
-      "ch3Desc": "Millionen von Teilen pro Jahr, jedes auf ±0,005 mm gehalten und chargenweise geprüft — denn in diesem Maßstab ist Konsistenz das Produkt.",
+      "ch3Desc": "Millionen von Teilen pro Jahr, jedes auf ±0.01 mm gehalten und chargenweise geprüft — denn in diesem Maßstab ist Konsistenz das Produkt.",
       "ch4Title": "Und die Karte wuchs weiter",
       "ch4Desc": "Unsere Komponenten verlassen Jamnagar in exportgerechter Verpackung nach Nordamerika, Europa, dem Nahen Osten und Ozeanien."
     },
@@ -174,7 +174,7 @@
       "oemTitle": "OEM Direkthersteller",
       "oemDesc": "Keine Händler, keine Zwischenhändler. Preise, Antworten und Verantwortung kommen direkt vom Produktionsboden in Jamnagar.",
       "precisionTitle": "Messbare Präzision",
-      "precisionDesc": "CNC- und Traub-Bearbeitung auf ±0,005 mm, überprüft mit kalibrierten Instrumenten und dokumentierten Prüfberichten.",
+      "precisionDesc": "CNC- und Traub-Bearbeitung auf ±0.01 mm, überprüft mit kalibrierten Instrumenten und dokumentierten Prüfberichten.",
       "quotationTitle": "24-Stunden-Angebote",
       "quotationDesc": "Technisch geprüfte Angebote mit Preisen, Lieferzeit und Materialoptionen innerhalb eines Werktages.",
       "isoTitle": "ISO 9001:2015 Systeme",
@@ -315,7 +315,7 @@
       "badges": {
         "turnaround": "24h Angebotsreaktion",
         "nda": "Geheimhaltung & Zeichnungsschutz",
-        "tolerance": "±0.005 mm Toleranz",
+        "tolerance": "±0.01 mm Toleranz",
         "exports": "18+ Exportländer"
       }
     },

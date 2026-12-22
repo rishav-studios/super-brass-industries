@@ -53,7 +53,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
         keyAttributes: [
             { label: "Material Grade", value: "IS 319 / CW614N", hint: "Free cutting brass" },
             { label: "Thread Standard", value: "ISO Metric / UNC / BA", hint: "Class 6H Go/No-Go" },
-            { label: "Tolerance Class", value: "±0.005 mm", hint: "Close I/D tolerance" },
+            { label: "Tolerance Class", value: "±0.01 mm", hint: "Close I/D tolerance" },
             { label: "Knurl Options", value: "Diamond / Straight / Cross", hint: "Helical & unidirectional" },
         ],
         variants: [
@@ -139,7 +139,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             note: "All dimensions in millimeters. Pull-out and torque-out resistance tested in standard unfilled ABS/Polycarbonate substrates.",
         },
         capabilities: {
-            tolerance: "±0.005 mm (5 microns)",
+            tolerance: "±0.01 mm (5 microns)",
             moq: "5,000 pcs (prototyping 500 pcs)",
             monthlyCapacity: "4.5 Million Units",
             leadTime: "7–14 days for standard batches",
@@ -353,7 +353,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
         heroDescription:
             "Mission-critical automotive brass components precision CNC turned and forged for Tier-1 and OEM automotive suppliers. Engineered to endure continuous thermal cycles, severe engine vibration, and aggressive automotive fluids with zero defect tolerance.",
         keyAttributes: [
-            { label: "Machining Accuracy", value: "±0.005 mm", hint: "Multi-axis Swiss CNC" },
+            { label: "Machining Accuracy", value: "±0.01 mm", hint: "Multi-axis Swiss CNC" },
             { label: "Pressure Rating", value: "Up to 250 Bar", hint: "100% leak & burst tested" },
             { label: "Material Grade", value: "DZR / CW602N / CW617N", hint: "Dezincification resistant" },
             { label: "Quality System", value: "PPAP Level 3 Ready", hint: "CMM & SPC verification" },
@@ -369,7 +369,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             "Carburetor Jets & Idle Adjuster Screws",
         ],
         features: [
-            "Tight dimensional tolerances down to ±0.005 mm held stably across high-volume production runs.",
+            "Tight dimensional tolerances down to ±0.01 mm held stably across high-volume production runs.",
             "Dezincification-resistant (DZR) brass alloys prevent coolant attack and internal degradation.",
             "100% automated optical inspection (AOI) available for critical automotive seating faces.",
             "High burst pressure resistance with verified bubble-tight sealing surfaces.",
@@ -425,15 +425,15 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
                 ["Coolant Temp Sensor Body", "Engine Cooling", "M12x1.5 / 3/8\" NPT", "±0.010 mm", "> 45 Bar", "DZR Brass CW602N"],
                 ["Fuel Rail Banjo Connector", "Fuel Injection", "M10x1.0 / M12x1.25", "±0.006 mm", "> 180 Bar", "Forged CW617N"],
                 ["Radiator Drain Petcock", "Cooling Circuit", "1/4\" NPT / M10x1.0", "±0.012 mm", "> 25 Bar", "Free Cutting IS 319"],
-                ["Brake Caliper Bleed Screw", "Hydraulic Brake", "M8x1.25 / M10x1.0", "±0.005 mm", "> 250 Bar", "High Tensile Brass"],
-                ["Transmission Bushing", "Gearbox Assembly", "Precision Bore Ø22", "±0.005 mm (H7)", "N/A (Wear)", "CuZn40Pb2 / Bronze"],
+                ["Brake Caliper Bleed Screw", "Hydraulic Brake", "M8x1.25 / M10x1.0", "±0.01 mm", "> 250 Bar", "High Tensile Brass"],
+                ["Transmission Bushing", "Gearbox Assembly", "Precision Bore Ø22", "±0.01 mm (H7)", "N/A (Wear)", "CuZn40Pb2 / Bronze"],
                 ["Oil Pressure Switch Shell", "Lubrication System", "1/8\"-27 NPTF", "±0.008 mm", "> 90 Bar", "CW614N Leaded"],
-                ["Custom OEM Auto Part", "Per Customer DWG", "Per Specification", "Down to ±0.005 mm", "Per OEM Test", "Per Print Grade"],
+                ["Custom OEM Auto Part", "Per Customer DWG", "Per Specification", "Down to ±0.01 mm", "Per OEM Test", "Per Print Grade"],
             ],
             note: "All automotive parts pass 100% helium or hydrostatic pressure testing where specified.",
         },
         capabilities: {
-            tolerance: "±0.005 mm (5 microns)",
+            tolerance: "±0.01 mm (5 microns)",
             moq: "2,500 pcs",
             monthlyCapacity: "850,000 Units",
             leadTime: "14–25 days (PPAP 3–4 weeks)",
@@ -743,7 +743,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
         heroDescription:
             "Custom-engineered precision brass and bronze components manufactured directly from customer 2D drawings, 3D CAD files (.STEP, .IGES), or physical master samples. Full in-house Swiss CNC turning, 4-axis milling, specialized knurling, and sub-assembly.",
         keyAttributes: [
-            { label: "Tolerance Class", value: "Down to ±0.005 mm", hint: "Swiss CNC precision" },
+            { label: "Tolerance Class", value: "Down to ±0.01 mm", hint: "Swiss CNC precision" },
             { label: "Drawing Formats", value: ".STEP / .DWG / .PDF", hint: "24-hr DFM review" },
             { label: "Batch Scale", value: "500 to 1,000,000+", hint: "Prototyping to mass runs" },
             { label: "NDA Protection", value: "100% Confidential", hint: "Proprietary IP secured" },
@@ -813,7 +813,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
                 "Typical Parts",
             ],
             rows: [
-                ["Swiss-Type CNC Turning", "Ø 1.0 – Ø 32.0 mm", "±0.005 mm (5 µm)", "Ra 0.4 – 0.8 µm", "1,000 – 1,000,000+", "Micro pins, valve needles, probe tips"],
+                ["Swiss-Type CNC Turning", "Ø 1.0 – Ø 32.0 mm", "±0.01 mm (5 µm)", "Ra 0.4 – 0.8 µm", "1,000 – 1,000,000+", "Micro pins, valve needles, probe tips"],
                 ["CNC Chucking & Turning", "Ø 10.0 – Ø 120.0 mm", "±0.010 mm (10 µm)", "Ra 0.8 – 1.6 µm", "500 – 100,000+", "Flanges, sensor bodies, couplings"],
                 ["4-Axis Vertical Machining (VMC)", "300 x 200 x 150 mm", "±0.015 mm (15 µm)", "Ra 0.8 – 1.6 µm", "200 – 25,000+", "Milled housings, manifold blocks"],
                 ["Automatic Traub Lathes", "Ø 3.0 – Ø 45.0 mm", "±0.025 mm (25 µm)", "Ra 1.6 – 3.2 µm", "10,000 – 5,000,000+", "Fasteners, simple inserts, spacers"],
@@ -825,7 +825,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             note: "Send your 2D PDF or 3D STEP/IGES files for an official DFM evaluation and quote within 24 hours.",
         },
         capabilities: {
-            tolerance: "±0.005 mm (5 microns)",
+            tolerance: "±0.01 mm (5 microns)",
             moq: "500 pcs (prototypes from 50 pcs)",
             monthlyCapacity: "3.0 Million Units",
             leadTime: "7–15 days after drawing sign-off",

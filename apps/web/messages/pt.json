@@ -41,7 +41,7 @@
     "ctaExplore": "Explorar categorias",
     "badge1": "10 mi+",
     "badge2": "18+",
-    "badge3": "±0,01",
+    "badge3": "±0.01",
     "badge4": "24 h",
     "stat1Label": "Componentes / ano",
     "stat2Label": "Países de exportação",
@@ -154,7 +154,7 @@
       "ch2Title": "Então o mundo começou a ligar",
       "ch2Desc": "Fabricantes e importadores que chegaram com um único desenho ficaram para toda a sua linha de componentes. Hoje, a maior parte do nosso trabalho vem de pedidos recorrentes.",
       "ch3Title": "Volume encontrou precisão",
-      "ch3Desc": "Milhões de peças por ano, cada uma mantida em ±0,005 mm e inspecionada lote a lote — porque nessa escala, a consistência é o produto.",
+      "ch3Desc": "Milhões de peças por ano, cada uma mantida em ±0.01 mm e inspecionada lote a lote — porque nessa escala, a consistência é o produto.",
       "ch4Title": "E o mapa continuou crescendo",
       "ch4Desc": "Nossos componentes saem de Jamnagar em embalagens de exportação rumo à América do Norte, Europa, Oriente Médio e Oceania."
     },
@@ -174,7 +174,7 @@
       "oemTitle": "Direto da fábrica OEM",
       "oemDesc": "Sem tradings, sem intermediários. Preços, respostas e responsabilidade vêm direto do chão de fábrica em Jamnagar.",
       "precisionTitle": "Precisão mensurável",
-      "precisionDesc": "Usinagem CNC e traub com tolerância de ±0,005 mm, verificada com instrumentos calibrados e relatórios de inspeção documentados.",
+      "precisionDesc": "Usinagem CNC e traub com tolerância de ±0.01 mm, verificada com instrumentos calibrados e relatórios de inspeção documentados.",
       "quotationTitle": "Orçamentos em 24 horas",
       "quotationDesc": "Orçamentos revisados pela engenharia, com preço, prazo de entrega e opções de material em até um dia útil.",
       "isoTitle": "Sistemas ISO 9001:2015",
@@ -315,7 +315,7 @@
       "badges": {
         "turnaround": "Resposta ao orçamento em 24 h",
         "nda": "NDA e segurança dos desenhos",
-        "tolerance": "Tolerância de ±0,005 mm",
+        "tolerance": "Tolerância de ±0.01 mm",
         "exports": "Mais de 18 destinos de exportação"
       }
     },
