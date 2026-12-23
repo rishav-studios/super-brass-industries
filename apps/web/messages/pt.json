@@ -380,5 +380,8 @@
   },
   "LanguageSwitcher": {
     "label": "Idioma"
+  },
+  "RelatedBlogs": {
+    "heading": "Blogs relacionados"
   }
 }

@@ -380,5 +380,8 @@
   },
   "LanguageSwitcher": {
     "label": "Taal"
+  },
+  "RelatedBlogs": {
+    "heading": "Gerelateerde blogs"
   }
 }

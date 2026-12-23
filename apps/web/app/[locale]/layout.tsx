@@ -2,6 +2,7 @@ import { PageTransitionOverlay } from "@/components/animations/transitions/PageT
 import Footer from "@/components/layout/Footer";
 import IntroLoader from "@/components/layout/intro/IntroLoader";
 import Navbar from "@/components/layout/Navbar";
+import RelatedBlogs from "@/components/layout/RelatedBlogs";
 import LenisProvider from "@/components/providers/LenisProvider";
 import { PageTransitionProvider } from "@/components/providers/PageTransitionProvider";
 import FloatingActions from "@/components/shared/FloatingActions";
@@ -113,10 +114,11 @@ export default async function LocaleLayout({
                             <PageTransitionOverlay />
                             <Toaster position="top-right" richColors />
                             <Navbar />
-                            <div>
+                            <div id="page-content">
                                 {children}
                             </div>
                             <FloatingActions />
+                            <RelatedBlogs />
                             <Footer />
                         </LenisProvider>
                     </PageTransitionProvider>

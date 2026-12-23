@@ -1,4 +1,3 @@
-import { BlogPost } from "@/constants/blogs";
 import { DetailedCategory } from "@/constants/category-details";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
@@ -232,36 +231,6 @@ export function buildProductSchema(
                 value: category.capabilities.monthlyCapacity,
             },
         ],
-    };
-}
-
-export function buildArticleSchema(post: BlogPost, locale: string) {
-    const url = getLocalizedUrl(locale, `/blog/${post.slug}`);
-    const parsedDate = new Date(post.date);
-    const isoDate = Number.isNaN(parsedDate.getTime())
-        ? undefined
-        : parsedDate.toISOString();
-
-    return {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        headline: post.title,
-        description: post.excerpt,
-        image: `${SITE_URL}${post.image}`,
-        url,
-        articleSection: post.category,
-        ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
-        author: {
-            "@type": "Organization",
-            name: `${post.author.name} - ${SITE_NAME}`,
-        },
-        publisher: {
-            "@id": `${SITE_URL}/#organization`,
-        },
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": url,
-        },
     };
 }
 

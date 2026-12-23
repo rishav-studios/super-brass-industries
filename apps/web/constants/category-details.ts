@@ -139,7 +139,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             note: "All dimensions in millimeters. Pull-out and torque-out resistance tested in standard unfilled ABS/Polycarbonate substrates.",
         },
         capabilities: {
-            tolerance: "±0.01 mm (5 microns)",
+            tolerance: "±0.01 mm (10 microns)",
             moq: "5,000 pcs (prototyping 500 pcs)",
             monthlyCapacity: "4.5 Million Units",
             leadTime: "7–14 days for standard batches",
@@ -198,7 +198,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             ],
             finishes: [
                 "Electro-Tin Plating (3 to 12 microns) for maximum solderability",
-                "Nickel Plating (2 to 5 microns) for chemical resistance",
+                "Nickel Plating (2 to 10 microns) for chemical resistance",
                 "Silver Plating for ultra-high conductivity contact points",
                 "Natural Bright Pickled Brass finish",
             ],
@@ -395,7 +395,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
                 "Length range: 5 mm to 180 mm",
             ],
             finishes: [
-                "Electroless Nickel Plating (5 to 15 microns) for extreme wear resistance",
+                "Electroless Nickel Plating (5 to 110 microns) for extreme wear resistance",
                 "Yellow & Clear Trivalent Zinc Passivation",
                 "Bright Degreased Brass with anti-tarnish protective coating",
                 "Cadmium-free protective barrier coatings",
@@ -433,7 +433,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             note: "All automotive parts pass 100% helium or hydrostatic pressure testing where specified.",
         },
         capabilities: {
-            tolerance: "±0.01 mm (5 microns)",
+            tolerance: "±0.01 mm (10 microns)",
             moq: "2,500 pcs",
             monthlyCapacity: "850,000 Units",
             leadTime: "14–25 days (PPAP 3–4 weeks)",
@@ -493,7 +493,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             finishes: [
                 "Electro-Nickel Plated (3 to 6 microns) for long cycle durability",
                 "Bright Acid Tin Plating for easy wire soldering",
-                "Pure Silver Plating (2 to 5 microns) for high-amperage industrial pins",
+                "Pure Silver Plating (2 to 10 microns) for high-amperage industrial pins",
                 "Hard Gold Flash for sensitive data/signal connector pins",
                 "Natural Bright Clean Polished Brass",
             ],
@@ -783,7 +783,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             sizes: [
                 "Machining Diameter: Ø 1.0 mm up to Ø 120.0 mm",
                 "Lengths: 2.0 mm up to 350.0 mm",
-                "Bore tolerances held to IT6 / IT7 class (down to 5 microns)",
+                "Bore tolerances held to IT6 / IT7 class (down to 10 microns)",
             ],
             finishes: [
                 "Custom Plating per Specification: Nickel, Tin, Silver, Gold, Chrome, Zinc",
@@ -825,7 +825,7 @@ export const CATEGORY_DETAILS: Record<string, DetailedCategory> = {
             note: "Send your 2D PDF or 3D STEP/IGES files for an official DFM evaluation and quote within 24 hours.",
         },
         capabilities: {
-            tolerance: "±0.01 mm (5 microns)",
+            tolerance: "±0.01 mm (10 microns)",
             moq: "500 pcs (prototypes from 50 pcs)",
             monthlyCapacity: "3.0 Million Units",
             leadTime: "7–15 days after drawing sign-off",

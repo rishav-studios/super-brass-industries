@@ -380,5 +380,8 @@
   },
   "LanguageSwitcher": {
     "label": "اللغة"
+  },
+  "RelatedBlogs": {
+    "heading": "مدونات ذات صلة"
   }
 }
